@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALFAIZ E-Commerce Global Marketplace — Turkey & International Luxury Hub</title>
+  <link rel="icon" type="image/x-icon" href="/path/to/your/icon.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#050F1E', 900: '#07172C', 800: '#0B2545', 700: '#133560' },
+            gold: { 300: '#F3DC8D', 400: '#E5C558', 500: '#D4AF37', 600: '#B89225' }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    .animate-float { animation: floatSlow 5s ease-in-out infinite; }
+    .animate-shake { animation: shake 0.35s ease-in-out; }
+    .btn-gold {
+      background: linear-gradient(110deg, #D4AF37 0%, #F3DC8D 45%, #B89225 100%);
+      background-size: 200% 100%;
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover { background-position: 100% 0; transform: translateY(-1px); box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.45); }
+    .glass { background: rgba(11, 37, 69, 0.72); backdrop-filter: blur(14px); border: 1px solid rgba(212, 175, 55, 0.22); }
+  </style>
+</head>
+<body class="bg-navy-950 text-slate-100 font-sans antialiased selection:bg-gold-500 selection:text-navy-950">
+
+  <!-- Top Turkey & Global Hotline / Email Bar -->
+  <div class="bg-navy-900 border-b border-gold-500/20 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4">
+        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          24/7 Istanbul &amp; Global Concierge
+        </span>
+        <button onclick="initiatePhoneCall('+905312810813', 'ALFAIZ Direct Line (+905312810813)')" class="hover:text-gold-400 font-semibold transition">
+          Phone: +905312810813
+        </button>
+        <a href="mailto:fowzan47abdallah@gmail.com" class="hidden sm:inline hover:text-gold-400 transition">
+          fowzan47abdallah@gmail.com
+        </a>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center bg-navy-950 border border-gold-500/30 rounded-lg p-0.5">
+          <button id="curr-TRY" onclick="setCurrency('TRY')" class="px-2 py-0.5 rounded text-[11px] font-bold bg-gold-500 text-navy-950">₺ TRY</button>
+          <button id="curr-USD" onclick="setCurrency('USD')" class="px-2 py-0.5 rounded text-[11px] font-bold text-slate-300">$ USD</button>
+        </div>
+        <button onclick="requireAuth(() => openCallModal())" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold hover:bg-emerald-500/30">Call Desk</button>
+        <button onclick="requireAuth(() => openEmailModal())" class="px-2.5 py-1 rounded bg-gold-500/20 text-gold-300 border border-gold-500/30 font-semibold hover:bg-gold-500/30">Email Us</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 glass">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 group">
+        <svg class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="46" stroke="#D4AF37" stroke-width="2.5" />
+          <circle cx="50" cy="50" r="40" stroke="#D4AF37" stroke-width="1" stroke-dasharray="4 3" />
+          <path d="M28 72L47 26H53L72 72H63L50 39L37 72H28Z" fill="#D4AF37" />
+          <path d="M24 58C38 56 54 47 71 31" stroke="#F3DC8D" stroke-width="4" stroke-linecap="round" />
+          <path d="M63 30H72V39" stroke="#F3DC8D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <span class="font-display text-xl font-extrabold tracking-wider text-gold-400 block leading-none">ALFAIZ</span>
+          <span class="text-[10px] tracking-[0.22em] text-slate-300 uppercase">Global Marketplace</span>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-200">
+        <a href="#catalog" class="hover:text-gold-400 transition">Catalog</a>
+        <a href="#custom-sourcing" class="hover:text-gold-400 transition text-gold-300 font-semibold">Custom Photo/Video Order</a>
+        <a href="#my-account-hub" class="hover:text-gold-400 transition">My Orders &amp; Uploads</a>
+        <a href="/track.html" class="hover:text-gold-400 transition text-emerald-300 font-semibold">Track Order</a>
+        <a href="#concierge" class="hover:text-gold-400 transition">24/7 Support</a>
+        <a href="/admin.html" class="text-xs px-2.5 py-1 rounded border border-slate-600 text-slate-300 hover:border-gold-500 hover:text-gold-300">Admin</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="auth-btn" onclick="openAuthModal('register')" class="px-3.5 py-2 rounded-xl border border-gold-500/40 text-xs sm:text-sm font-semibold text-gold-300 hover:bg-gold-500/10 transition">
+          Create Account / Sign In
+        </button>
+        <button id="logout-btn" onclick="logoutCustomer()" class="hidden px-3 py-2 rounded-xl border border-rose-500/40 text-xs font-semibold text-rose-300 hover:bg-rose-500/10">
+          Sign Out
+        </button>
+        <button onclick="requireAuth(() => toggleCart(true))" class="relative px-4 py-2 rounded-xl btn-gold text-navy-950 font-bold text-xs sm:text-sm flex items-center gap-2">
+          <span>Cart</span>
+          <span id="cart-count" class="px-1.5 py-0.2 rounded-full bg-navy-950 text-gold-400 text-xs">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden py-14 lg:py-20 px-4">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs font-semibold">
+          <span>Verified Member Marketplace &bull; Istanbul &amp; Global Express</span>
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
+          Luxury Retail &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-500 to-amber-300">Private Global Sourcing</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+          Browse our collection freely. Click any product image to inspect multiple angles, color/size variants, descriptions, and multi-currency prices. To place an order or upload photos/videos, <strong class="text-gold-300">create your private VIP account and sign in</strong>.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#catalog" class="px-6 py-3.5 rounded-xl btn-gold text-navy-950 font-bold text-sm">Explore Catalog</a>
+          <button onclick="openAuthModal('register')" class="px-6 py-3.5 rounded-xl glass text-gold-300 font-bold text-sm hover:border-gold-400 transition">Create VIP Account</button>
+        </div>
+      </div>
+
+      <div class="relative animate-float">
+        <div class="glass rounded-3xl p-6 shadow-2xl border border-gold-500/30 space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-400">ALFAIZ Private Member Vault</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold">In Stock: 51 units</span>
+          </div>
+          <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800" alt="Premium Turkish Suits for Men" class="w-full h-64 object-cover rounded-2xl border border-gold-500/20" />
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-lg text-white">Premium Turkish Suits for Men</h3>
+              <p class="text-xs text-slate-400">Majestic Violet Full Suit Made in Turkey.</p>
+            </div>
+            <span class="text-xl font-extrabold text-gold-400 shrink-0" data-usd="48">₺2,447.83</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stripe Checkout Return Status View -->
+  <section id="order-confirmation-view" class="max-w-7xl mx-auto px-4 pt-6 hidden">
+    <div class="glass rounded-3xl p-6 border border-gold-500/40 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1">
+        <span class="text-xs uppercase tracking-widest text-gold-400 font-bold">Stripe Card Checkout Status</span>
+        <h2 id="order-status-heading" class="font-display text-2xl font-bold text-white">Checking Order Payment...</h2>
+        <p id="order-status-summary" class="text-sm text-slate-300">Verifying your payment status with the server.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="order-payment-badge" data-payment-status="PENDING"
+          class="px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40">
+          PENDING
+        </span>
+        <button onclick="dismissOrderConfirmation()" class="px-3.5 py-2 rounded-xl border border-slate-600 text-xs font-semibold text-slate-300 hover:text-white">
+          Dismiss
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Private Customer Activity Hub -->
+  <section id="my-account-hub" class="max-w-7xl mx-auto px-4 py-8">
+    <div class="glass rounded-3xl p-6 sm:p-8 border border-gold-500/30 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-gold-400 font-bold">100% Private Account Vault</span>
+          <h2 class="font-display text-2xl font-bold text-white mt-1">My Orders, Uploaded Media, Emails &amp; Call Logs</h2>
+          <p id="vault-subtitle" class="text-sm text-slate-300 mt-1">Sign in to view your private activity. No other customer can view your records.</p>
+        </div>
+        <div id="vault-actions" class="flex gap-2">
+          <button onclick="openAuthModal('register')" class="px-4 py-2.5 rounded-xl btn-gold text-navy-950 font-bold text-xs">Create Account</button>
+          <button onclick="openAuthModal('login')" class="px-4 py-2.5 rounded-xl border border-gold-500/40 text-gold-300 font-bold text-xs">Sign In</button>
+        </div>
+      </div>
+
+      <div id="private-vault-content" class="hidden space-y-6">
+        <form onsubmit="trackOrder(event)" class="flex flex-col sm:flex-row gap-2 max-w-xl">
+          <input id="track-input" autocomplete="off" required placeholder="Look up your Tracking Code (ALF-12345 or ALF-TR-...)" class="flex-1 px-4 py-2.5 rounded-xl bg-navy-950 border border-slate-600 text-sm text-white focus:outline-none focus:border-gold-500" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl btn-gold text-navy-950 font-bold text-sm shrink-0">Verify My Code</button>
+        </form>
+        <div id="track-result" class="hidden p-5 rounded-2xl bg-navy-950 border border-gold-500/30 text-sm space-y-4"></div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="bg-navy-950/90 p-5 rounded-2xl border border-slate-700 space-y-3">
+            <h3 class="font-bold text-gold-400 text-sm uppercase tracking-wider">My Store Orders</h3>
+            <div id="my-orders-list" class="space-y-2.5 text-xs"></div>
+          </div>
+          <div class="bg-navy-950/90 p-5 rounded-2xl border border-slate-700 space-y-3">
+            <h3 class="font-bold text-gold-400 text-sm uppercase tracking-wider">My Uploaded Photos &amp; Videos</h3>
+            <div id="my-sourcing-list" class="space-y-3 text-xs"></div>
+          </div>
+          <div class="bg-navy-950/90 p-5 rounded-2xl border border-slate-700 space-y-3">
+            <h3 class="font-bold text-gold-400 text-sm uppercase tracking-wider">My Emails &amp; Phone Calls</h3>
+            <div id="my-tickets-list" class="space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <section id="catalog" class="max-w-7xl mx-auto px-4 py-12 space-y-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-gold-400 font-bold">Curated Turkish Export Collection</span>
+        <h2 class="font-display text-3xl font-bold text-white mt-1">Featured Marketplace Products</h2>
+        <p id="rates-status" class="text-xs text-slate-400 mt-1">Click any product image to view additional photos, options, descriptions, and prices.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <input id="search-input" autocomplete="off" oninput="renderProducts()" placeholder="Search products..." class="px-4 py-2 rounded-xl bg-navy-900 border border-slate-700 text-sm focus:outline-none focus:border-gold-500" />
+        <select id="category-filter" onchange="renderProducts()" class="px-4 py-2 rounded-xl bg-navy-900 border border-slate-700 text-sm focus:outline-none focus:border-gold-500">
+          <option value="ALL">All Categories</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Custom Product Photo & Video Sourcing Studio -->
+  <section id="custom-sourcing" class="max-w-7xl mx-auto px-4 py-12">
+    <div class="glass rounded-3xl p-6 sm:p-10 border border-gold-500/35 space-y-6 relative overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="max-w-2xl">
+          <span class="text-xs uppercase tracking-widest text-gold-400 font-bold">Member-Only Custom Sourcing Studio</span>
+          <h2 class="font-display text-3xl font-bold text-white mt-1">Upload Photos or Videos of Any Product You Want</h2>
+          <p class="text-sm text-slate-300 mt-2">
+            Only signed-in members can upload product photos/videos. Your uploaded media is visible strictly to you and the ALFAIZ sourcing team.
+          </p>
+        </div>
+        <span id="sourcing-lock-badge" class="px-3.5 py-1.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold">
+          Sign In Required to Upload
+        </span>
+      </div>
+
+      <form id="sourcing-form" onsubmit="submitSourcing(event)" class="grid lg:grid-cols-2 gap-8">
+        <div class="space-y-4">
+          <label onclick="if(!authToken){ event.preventDefault(); openAuthModal('register'); showToast('Create an account and sign in to upload photos or videos.'); }"
+            class="block border-2 border-dashed border-gold-500/50 hover:border-gold-400 rounded-2xl p-8 text-center cursor-pointer bg-navy-950/60 transition">
+            <input id="sourcing-files" type="file" name="media" multiple accept="image/*,video/*" onchange="previewMedia(event)" class="hidden" />
+            <div class="text-gold-400 font-bold text-base mb-1">Click to Select Product Photos &amp; Videos</div>
+            <p class="text-xs text-slate-400">Supports JPG, PNG, WEBP, MP4, MOV (Account Sign-In Required)</p>
+          </label>
+          <div id="media-preview" class="grid grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input name="productName" required placeholder="Product Name *" class="sm:col-span-2 px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm focus:border-gold-500 focus:outline-none" />
+          <input name="quantity" type="number" min="1" value="1" required placeholder="Quantity *" class="px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm focus:border-gold-500 focus:outline-none" />
+          <input name="targetBudget" placeholder="Target Budget (e.g. 5,000 TRY / $150)" class="px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm focus:border-gold-500 focus:outline-none" />
+          <input name="destination" autocomplete="address-level2" required placeholder="Delivery City &amp; Country (e.g. Istanbul, Turkey) *" class="px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm focus:border-gold-500 focus:outline-none" />
+          <select name="deliveryTier" class="px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm focus:border-gold-500 focus:outline-none">
+            <option value="Express VIP Courier (2-4 Days)">Express VIP Courier (2–4 Days)</option>
+            <option value="Standard Global Air (5-8 Days)">Standard Global Air (5–8 Days)</option>
+          </select>
+          <textarea name="specs" rows="2" placeholder="Color, size, brand, or extra notes..." class="sm:col-span-2 px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm focus:border-gold-500 focus:outline-none"></textarea>
+          <button type="submit" class="sm:col-span-2 py-3.5 rounded-xl btn-gold text-navy-950 font-bold text-sm">
+            Submit Photos &amp; Videos for Private Sourcing Quote
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 24/7 Direct Phone & Email Concierge Section -->
+  <section id="concierge" class="max-w-7xl mx-auto px-4 py-12">
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Member-Only Direct Phone Line</span>
+          <h3 class="font-display text-2xl font-bold text-white mt-1">Place Direct Phone Call or 60s Callback</h3>
+          <p class="text-sm text-slate-300 mt-2">Sign in to connect directly with our phone desk (<strong class="text-emerald-300">+905312810813</strong>) or log a private callback request.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="initiatePhoneCall('+905312810813', 'ALFAIZ Direct Line (+905312810813)')" class="px-5 py-3 rounded-xl bg-emerald-500 text-navy-950 font-bold text-sm">
+            Call +905312810813
+          </button>
+          <button onclick="requireAuth(() => openCallModal())" class="px-5 py-3 rounded-xl border border-gold-500/40 text-gold-300 font-semibold text-sm hover:bg-gold-500/10">
+            Request 60s Callback
+          </button>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Member-Only Email Dispatch</span>
+          <h3 class="font-display text-2xl font-bold text-white mt-1">Send Private Email to ALFAIZ Desk</h3>
+          <p class="text-sm text-slate-300 mt-2">Sign in to send official inquiries to <strong class="text-gold-300">fowzan47abdallah@gmail.com</strong>—saved privately to your account.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="requireAuth(() => openEmailModal())" class="px-5 py-3 rounded-xl btn-gold text-navy-950 font-bold text-sm">Compose Direct Email</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-Over Shopping Cart & Checkout Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 bg-black/70 z-50 hidden justify-end">
+    <div class="bg-navy-900 border-l border-gold-500/30 w-full max-w-md h-full flex flex-col p-6">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+        <h3 class="font-display text-xl font-bold text-gold-400">Your Private ALFAIZ Cart</h3>
+        <button onclick="toggleCart(false)" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+
+      <form onsubmit="submitCheckout(event)" class="border-t border-slate-700 pt-4 space-y-3">
+        <div class="flex gap-2">
+          <input id="promo-input" autocomplete="off" placeholder="Promo code (ALFAIZ10)" class="flex-1 px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs" />
+          <button type="button" onclick="applyPromo()" class="px-3 py-2 rounded-lg bg-gold-500/20 text-gold-300 text-xs font-bold">Apply</button>
+        </div>
+        <div class="flex justify-between text-sm font-bold">
+          <span>Total Payable:</span>
+          <span id="cart-total" class="text-gold-400 text-lg">₺0.00</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="chk-city" autocomplete="address-level2" value="Istanbul" required placeholder="City *" class="px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs" />
+          <input id="chk-address" autocomplete="street-address" required placeholder="Delivery Address *" class="px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs" />
+        </div>
+        <button id="checkout-submit-btn" type="submit" class="w-full py-3 rounded-xl btn-gold text-navy-950 font-bold text-sm">
+          Pay by Card via Stripe
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Account & Sign In Modal -->
+  <div id="auth-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+    <div id="auth-box" class="bg-navy-900 border border-gold-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full relative">
+      <button onclick="closeModal('auth-modal')" class="absolute top-4 right-5 text-slate-400 hover:text-white text-xl">&times;</button>
+      <p class="text-xs text-gold-400 font-bold uppercase tracking-wider mb-1">Member Verification Required</p>
+      <p class="text-xs text-slate-300 mb-4">Create an account first, then sign in to place orders, upload media, send emails, or make phone calls.</p>
+
+      <div class="grid grid-cols-2 bg-navy-950 p-1 rounded-xl border border-slate-700 mb-5">
+        <button id="tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-bold bg-gold-500 text-navy-950 transition">1. Create Account</button>
+        <button id="tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold text-slate-300 transition">2. Sign In</button>
+      </div>
+
+      <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3">
+        <input name="fullName" autocomplete="name" required placeholder="Full Name *" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm" />
+        <input name="email" autocomplete="email" type="email" required placeholder="Email Address *" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm" />
+        <div class="flex gap-2">
+          <select id="reg-code" class="px-2.5 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm">
+            <option value="+90">+90 (TR)</option>
+            <option value="+251">+251 (ET)</option>
+            <option value="+971">+971 (AE)</option>
+            <option value="+1">+1 (US)</option>
+            <option value="+44">+44 (UK)</option>
+          </select>
+          <input id="reg-phone" autocomplete="tel-national" required placeholder="Mobile Number *" class="w-full px-3 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm" />
+        </div>
+        <input name="password" autocomplete="new-password" type="password" required minlength="6" placeholder="Create Password (min 6 chars) *" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm" />
+        <button type="submit" class="w-full py-3 rounded-xl btn-gold text-navy-950 font-bold text-sm">Create Account &amp; Unlock Access</button>
+      </form>
+
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4 hidden">
+        <input name="email" autocomplete="email" type="email" required placeholder="Registered Email Address *" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm" />
+        <input name="password" autocomplete="current-password" type="password" required placeholder="Account Password *" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm" />
+        <button type="submit" class="w-full py-3 rounded-xl btn-gold text-navy-950 font-bold text-sm">Sign In to My Private Account</button>
+      </form>
+
+      <p id="auth-msg" class="text-xs text-center mt-3 text-rose-400"></p>
+    </div>
+  </div>
+
+  <!-- Callback Modal -->
+  <div id="call-modal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-navy-900 border border-gold-500/40 rounded-3xl p-6 max-w-md w-full relative space-y-4">
+      <button onclick="closeModal('call-modal')" class="absolute top-4 right-5 text-slate-400 hover:text-white text-xl">&times;</button>
+      <h3 class="font-display text-xl font-bold text-gold-400">Request 60-Second Callback</h3>
+      <form onsubmit="submitContact(event, 'CALLBACK')" class="space-y-3">
+        <select name="department" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-sm">
+          <option value="Turkey & Global Order Desk (+905312810813)">Turkey &amp; Global Order Desk (+905312810813)</option>
+          <option value="Custom Photo/Video Sourcing">Custom Photo/Video Sourcing</option>
+          <option value="VIP Wholesale">VIP Wholesale</option>
+        </select>
+        <textarea name="message" rows="2" required placeholder="What should our agent call you about?" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-sm"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 text-navy-950 font-bold text-sm">Request Private Callback</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Email Dispatch Modal -->
+  <div id="email-modal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-navy-900 border border-gold-500/40 rounded-3xl p-6 max-w-md w-full relative space-y-4">
+      <button onclick="closeModal('email-modal')" class="absolute top-4 right-5 text-slate-400 hover:text-white text-xl">&times;</button>
+      <h3 class="font-display text-xl font-bold text-gold-400">Send Direct Email</h3>
+      <form onsubmit="submitContact(event, 'EMAIL')" class="space-y-3">
+        <select name="department" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-sm">
+          <option value="fowzan47abdallah@gmail.com">ALFAIZ Direct Desk (fowzan47abdallah@gmail.com)</option>
+          <option value="orders@alfaizmarketplace.com">Orders Desk (orders@alfaizmarketplace.com)</option>
+          <option value="sourcing@alfaizmarketplace.com">Custom Sourcing (sourcing@alfaizmarketplace.com)</option>
+        </select>
+        <input name="subject" required placeholder="Subject *" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-sm" />
+        <textarea name="message" rows="3" required placeholder="Write your message *" class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-sm"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl btn-gold text-navy-950 font-bold text-sm">Send Private Email</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Gallery & Multi-Variant Modal -->
+  <div id="product-gallery-modal" onclick="if(event.target===this) closeProductGallery()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-navy-900 border border-gold-500/40 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-700">
+        <span id="pgm-category" class="text-xs uppercase tracking-widest text-gold-400 font-bold">Category</span>
+        <button onclick="closeProductGallery()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 p-6">
+        <div class="space-y-3">
+          <div class="aspect-square rounded-2xl overflow-hidden bg-navy-950 border border-slate-700">
+            <img id="pgm-main-img" src="" alt="Product Gallery" class="w-full h-full object-cover transition duration-300" />
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">Available Photos &amp; Options (Click to switch)</p>
+            <div id="pgm-thumbs" class="flex gap-2.5 overflow-x-auto pb-1"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span id="pgm-option-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-300 text-xs font-semibold">Main View</span>
+            <h3 id="pgm-title" class="font-display text-2xl font-bold text-white"></h3>
+            <p id="pgm-price" class="text-2xl font-extrabold text-gold-400"></p>
+            <div id="pgm-multi-prices" class="grid grid-cols-2 gap-1.5 text-xs text-slate-300 bg-navy-950/80 p-3 rounded-xl border border-slate-800"></div>
+            <p id="pgm-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+            <p id="pgm-stock" class="text-xs text-emerald-400 font-semibold"></p>
+          </div>
+
+          <div class="pt-4 border-t border-slate-700 flex gap-3">
+            <button id="pgm-add-btn" class="flex-1 py-3 rounded-xl btn-gold text-navy-950 font-bold text-sm">
+              Add Selected Option to Cart
+            </button>
+            <button onclick="closeProductGallery()" class="px-4 py-3 rounded-xl border border-slate-600 text-xs font-semibold text-slate-300 hover:text-white">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-gold-500/20 bg-navy-900 py-6 px-4 text-center text-xs text-slate-400">
+    ALFAIZ E-Commerce Global Marketplace &bull;
+    <a href="mailto:fowzan47abdallah@gmail.com" class="text-gold-400 hover:underline">fowzan47abdallah@gmail.com</a> &bull;
+    <a href="tel:+905312810813" class="text-gold-400 hover:underline">+905312810813</a>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-2xl bg-navy-800 border border-gold-500 text-gold-300 text-sm font-semibold shadow-2xl"></div>
+
+  <script>
+  let rates = {
+  USD: 1,
+  TRY: 50.9965,
+  ETB: 164.6061,
+  EUR: 0.9255,
+  GBP: 0.772235,
+  AED: 3.6725,
+  SAR: 3.7613,
+  AUD: 1.5382
+};
+    let currency = 'TRY';
+    let products = [];
+    let cart = [];
+    let discountRate = 0;
+    let authToken = localStorage.getItem('alfaiz_token') || '';
+    let currentUser = JSON.parse(localStorage.getItem('alfaiz_user') || 'null');
+    let pendingAction = null;
+    let activeGalleryProduct = null;
+
+    const YAMA_SOCKS_IMG = 'https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MTpmZjEwMGQzN2Y1Zjg3YmFiOjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDA1MmM1OTkwMzM2ODowMDA2NjMzOTEwMTA5MjhmEAIYASIKaW1hZ2UvanBlZw==';
+    const YAMA_SOCKS_DESC = 'Clean, minimalist, and effortlessly comfortable, the YAMA Classic Ribbed Crew Socks in Warm Cream add a refined touch to any outfit. Designed with a soft-touch ribbed knit that hugs the calf without pinching, finished with the embroidered YAMA emblem patch on the cuff.';
+
+const YAMA_COLORBLOCK_IMG = 'https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MToxYTI0MjMzOTI4NjMzMTU5OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDA1MmM1OTkwMzM2ODowMDA2NjMzOTEwMGZmYTRmEAIYASIKaW1hZ2UvanBlZw==';
+    const YAMA_COLORBLOCK_DESC = 'Add subtle contrast to your rotation with the YAMA Two-Tone Colorblock Crew Socks. Featuring a rich burgundy ribbed body paired with deep forest green heel and toe accents, these socks blend heritage colorways with everyday comfort and the signature YAMA woven patch.';
+    const YAMA_FOREST_IMG = 'https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MTo3NThkOTg2NTgyZjU5ODJkOjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDA1MmM1OTkwMzM2ODowMDA2NjMzOTEwMTJiYjlmEAIYASIKaW1hZ2UvanBlZw==';
+    const YAMA_FOREST_DESC = 'Rich and versatile, the YAMA Classic Ribbed Crew Socks in Forest Green bring a subtle pop of earthy color to casual or smart-casual looks. Knitted from a breathable cotton-stretch blend with a supportive ribbed cuff and the signature YAMA emblem label.';
+    const YAMA_GREY_IMG = 'https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MTo3NWNmY2E2ZjAzOGZlNTc1OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDA1MmM1OTkwMzM2ODowMDA2NjMzOTEwMTAxYmZmEAIYASIKaW1hZ2UvanBlZw==';
+    const YAMA_GREY_DESC = 'Soft, durable, and easy to match, the YAMA Everyday Low-Cut Ankle Socks in Heather Grey bring effortless comfort to your daily rotation. Featuring a subtle marled knit texture, gentle elastic ankle cuff, and the signature YAMA woven label.';
+
+    const ORDER_MILESTONES = [
+      'Pending',
+      'Preparing / Packed',
+      'Shipped',
+      'In Transit',
+      'Out for Delivery',
+      'Delivered',
+      'Canceled'
+    ];
+
+    const DEFAULT_EXTRA_VARIANTS = {
+      'Anatolian Organic Cotton Bath & Towel Set (6-Piece)': [
+        {
+          label: 'Ivory & Gold Trim',
+          title: 'Anatolian Organic Cotton Bath & Towel Set (6-Piece) — Ivory & Gold Trim',
+          price_usd: 48.0,
+          image_url: 'https://images.unsplash.com/photo-1616627561950-9f746e330187?auto=format&fit=crop&w=1000&q=80',
+          description: '6-piece long-staple Turkish cotton towel set in warm ivory with subtle woven border.'
+        },
+        {
+          label: 'Deep Ocean Blue',
+          title: 'Anatolian Organic Cotton Bath & Towel Set (6-Piece) — Deep Ocean Blue',
+          price_usd: 50.0,
+          image_url: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80',
+          description: 'Quick-drying 6-piece cotton bath towel bundle in rich navy/blue for hotels and homes.'
+        }
+      ],
+      'YAMA Classic Ribbed Crew Socks – Warm Cream': [
+        {
+          label: 'Warm Cream (One Size)',
+          title: 'YAMA Classic Ribbed Crew Socks – Warm Cream',
+          price_usd: 12.0,
+          image_url: YAMA_SOCKS_IMG,
+          description: YAMA_SOCKS_DESC
+        }
+      ],
+      'Kayseri Handwoven Turkish Carpet (200x300 cm)': [
+        {
+          label: 'Warm Cream (One Size)',
+          title: 'YAMA Classic Ribbed Crew Socks – Warm Cream',
+          price_usd: 12.0,
+          image_url: YAMA_SOCKS_IMG,
+          description: YAMA_SOCKS_DESC
+        }
+      ],
+      'Gaziantep Pistachio Turkish Delight & Halva Gift Box (1kg)': [
+        {
+          label: 'Double Roasted Pistachio',
+          title: 'Gaziantep Pistachio Turkish Delight & Halva Gift Box (1kg) — Double Pistachio',
+          price_usd: 28.0,
+          image_url: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80',
+          description: '1kg gift box packed with premium Gaziantep pistachio lokum and tahini halva.'
+        },
+        {
+          label: 'Assorted Nut & Fruit Mix',
+          title: 'Gaziantep Pistachio Turkish Delight & Halva Gift Box (1kg) — Assorted Mix',
+          price_usd: 30.0,
+          image_url: 'https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=1000&q=80',
+          description: '1kg export box combining pistachio delight, rose/nut bites, and roasted halva.'
+        }
+      ],
+      'Aegean Cold-Pressed Extra Virgin Olive Oil (5L Tin)': [
+        {
+          label: '5L Export Tin',
+          title: 'Aegean Cold-Pressed Extra Virgin Olive Oil (5L Tin) — 5L Tin',
+          price_usd: 54.0,
+          image_url: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=1000&q=80',
+          description: '5-liter sealed metal tin of first cold-pressed Aegean extra virgin olive oil.'
+        },
+        {
+          label: '3L Family & Retail Tin',
+          title: 'Aegean Cold-Pressed Extra Virgin Olive Oil (5L Tin) — 3L Tin',
+          price_usd: 36.0,
+          image_url: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1000&q=80',
+          description: '3-liter lighter export tin ideal for small households and sample retail orders.'
+        }
+      ],
+      'Black Sea Roasted Hazelnuts & Sun-Dried Apricots Pack (2kg)': [
+        {
+          label: '2kg Combo Pack',
+          title: 'Black Sea Roasted Hazelnuts & Sun-Dried Apricots Pack (2kg) — 2kg Pack',
+          price_usd: 36.0,
+          image_url: 'https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=1000&q=80',
+          description: '1kg Giresun roasted hazelnuts + 1kg natural sun-dried Malatya apricots.'
+        },
+        {
+          label: '5kg Bulk Wholesale Bag',
+          title: 'Black Sea Roasted Hazelnuts & Sun-Dried Apricots Pack (2kg) — 5kg Bulk',
+          price_usd: 82.0,
+          image_url: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80',
+          description: '5kg vacuum-sealed wholesale pack for cafes, bakeries, and resellers.'
+        }
+      ],
+      'Inegol Luxury Living Room Sofa Set (3+2+1)': [
+        {
+          label: 'Emerald Velvet (3+2+1)',
+          title: 'Inegol Luxury Living Room Sofa Set (3+2+1) — Emerald Velvet',
+          price_usd: 1450.0,
+          image_url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1000&q=80',
+          description: 'Complete 3+2+1 living room sofa set with solid beechwood frame and plush velvet.'
+        },
+        {
+          label: 'Warm Sand Linen (3+2+1)',
+          title: 'Inegol Luxury Living Room Sofa Set (3+2+1) — Warm Sand Linen',
+          price_usd: 1490.0,
+          image_url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
+          description: 'Breathable sand-toned upholstery option for bright lounges and suites.'
+        }
+      ],
+      'Iznik Hand-Painted Decorative Ceramic Bowl & Tile Set': [
+        {
+          label: 'Ottoman Cobalt & Turquoise',
+          title: 'Iznik Hand-Painted Decorative Ceramic Bowl & Tile Set — Cobalt & Turquoise',
+          price_usd: 64.0,
+          image_url: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=1000&q=80',
+          description: 'Hand-painted ceramic bowl and decorative tile in classic Iznik floral colors.'
+        },
+        {
+          label: 'Floral Table Centerpiece',
+          title: 'Iznik Hand-Painted Decorative Ceramic Bowl & Tile Set — Table Centerpiece',
+          price_usd: 72.0,
+          image_url: 'https://images.unsplash.com/photo-1616627561950-9f746e330187?auto=format&fit=crop&w=1000&q=80',
+          description: 'Larger glazed ceramic serving piece for dining tables and display shelves.'
+        }
+      ],
+      'Halal Herbal Olive & Argan Skincare & Haircare Bundle': [
+        {
+          label: 'Olive & Argan Daily Set',
+          title: 'Halal Herbal Olive & Argan Skincare & Haircare Bundle — Daily Set',
+          price_usd: 42.0,
+          image_url: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1000&q=80',
+          description: 'Gentle olive oil cleanser, argan hair serum, and herbal bar soap bundle.'
+        },
+        {
+          label: 'Salon & Spa Refill Pack',
+          title: 'Halal Herbal Olive & Argan Skincare & Haircare Bundle — Spa Pack',
+          price_usd: 68.0,
+          image_url: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80',
+          description: 'Expanded bundle with extra botanical oil and shampoo for salons and gifting.'
+        }
+      ],
+      'Afyon White Marble & Travertine Floor Tiles (10 sqm)': [
+        {
+          label: 'Polished Afyon White (10 sqm)',
+          title: 'Afyon White Marble & Travertine Floor Tiles (10 sqm) — Polished White',
+          price_usd: 380.0,
+          image_url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
+          description: '10 sqm of polished Afyon marble tiles with fine natural veining.'
+        },
+        {
+          label: 'Honed Travertine Stone (10 sqm)',
+          title: 'Afyon White Marble & Travertine Floor Tiles (10 sqm) — Honed Travertine',
+          price_usd: 360.0,
+          image_url: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=1000&q=80',
+          description: '10 sqm matte/honed travertine tiles for slip-resistant floors and patios.'
+        }
+      ],
+      'Turkish Ceramic Sanitary Ware & Vanity Basin Set': [
+        {
+          label: 'Modern Countertop Basin Set',
+          title: 'Turkish Ceramic Sanitary Ware & Vanity Basin Set — Countertop Set',
+          price_usd: 210.0,
+          image_url: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80',
+          description: 'Glazed Turkish porcelain vanity basin with matching fixture hardware.'
+        },
+        {
+          label: 'Full Vanity Cabinet & Basin',
+          title: 'Turkish Ceramic Sanitary Ware & Vanity Basin Set — Full Vanity',
+          price_usd: 340.0,
+          image_url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
+          description: 'Complete bathroom vanity unit paired with ceramic basin for residential projects.'
+        }
+      ],
+      'Istanbul Silk-Blend Modest Abaya & Hijab Set': [
+        {
+          label: 'Midnight Black & Chiffon',
+          title: 'Istanbul Silk-Blend Modest Abaya & Hijab Set — Midnight Black',
+          price_usd: 78.0,
+          image_url: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1000&q=80',
+          description: 'Lightweight Turkish silk-blend abaya in classic black with matching hijab.'
+        },
+        {
+          label: 'Olive & Mocha Edition',
+          title: 'Istanbul Silk-Blend Modest Abaya & Hijab Set — Olive & Mocha',
+          price_usd: 82.0,
+          image_url: 'https://images.unsplash.com/photo-1616627561950-9f746e330187?auto=format&fit=crop&w=1000&q=80',
+          description: 'Warm earth-tone silk-blend abaya and coordinated scarf for daily or event wear.'
+        }
+      ]
+    };
+
+    function isCarpetOrSocksProduct(p) {
+      const t = String(p?.title || '').toLowerCase();
+      return t.includes('carpet') || t.includes('yama classic ribbed crew socks');
+    }
+
+    function isTurkishSuitsProduct(p) {
+      const t = String(p?.title || '').toLowerCase();
+      return t.includes('premium turkish suits for men');
+    }
+
+    function getUserDisplayName(user) {
+      if (!user) return 'Member';
+      return user.full_name || user.fullName || user.name || user.email || 'Member';
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function escapeAttrUrl(url) {
+      const clean = String(url ?? '').trim();
+      if (!clean) return '';
+      if (/^(https?:\/\/|\/|blob:)/i.test(clean)) return clean.replace(/"/g, '&quot;');
+      return '';
+    }
+
+    function authHeaders(extra = {}) {
+      return { ...extra, Authorization: `Bearer ${authToken}` };
+    }
+
+    function requireAuth(actionFn) {
+      if (authToken && currentUser) {
+        return actionFn();
+      }
+      pendingAction = actionFn;
+      openAuthModal('register');
+      showToast('Please create an account and sign in first.');
+    }
+
+    function fmtAmount(num, prefix) {
+      return `${prefix}${Number(num || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })}`;
+    }
+
+    function formatPrice(usdAmount) {
+      const baseUsd = Number(usdAmount || 0);
+      if (currency === 'TRY') {
+        const tryVal = baseUsd * (rates.TRY || 50.9965);
+        return fmtAmount(tryVal, '₺');
+      }
+      return fmtAmount(baseUsd, '$');
+    }
+
+    function setCurrency(curr) {
+      currency = curr;
+      document.getElementById('curr-TRY').className = curr === 'TRY' ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-gold-500 text-navy-950' : 'px-2 py-0.5 rounded text-[11px] font-bold text-slate-300';
+      document.getElementById('curr-USD').className = curr === 'USD' ? 'px-2 py-0.5 rounded text-[11px] font-bold bg-gold-500 text-navy-950' : 'px-2 py-0.5 rounded text-[11px] font-bold text-slate-300';
+      document.querySelectorAll('[data-usd]').forEach(el => { el.textContent = formatPrice(Number(el.dataset.usd)); });
+      renderProducts();
+      renderCart();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 4000);
+    }
+
+    function paymentBadgeStyle(status) {
+      const s = String(status || 'UNPAID').toUpperCase();
+      if (s === 'PAID') return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+      if (s === 'PARTIALLY_PAID' || s === 'PARTIAL') return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+      return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+    }
+
+    function getProductVariants(p) {
+      const isSocks = isCarpetOrSocksProduct(p);
+      const isSuit = isTurkishSuitsProduct(p);
+      const baseUsd = isSocks ? 12.0 : (isSuit ? 48.0 : Number(p.base_price_usd ?? p.price_usd ?? p.price ?? 0));
+      const baseTitle = isSocks ? 'YAMA Classic Ribbed Crew Socks – Warm Cream' : p.title;
+      const baseDesc = isSocks ? YAMA_SOCKS_DESC : (p.description || '');
+      const baseImg = isSocks ? YAMA_SOCKS_IMG : escapeAttrUrl(p.image_url);
+      const baseStock = Number(p.stock) || 0;
+
+      if (isSocks) {
+        return [{
+          label: 'Warm Cream (One Size)',
+          title: 'YAMA Classic Ribbed Crew Socks – Warm Cream',
+          image_url: YAMA_SOCKS_IMG,
+          price_usd: 12.0,
+          description: YAMA_SOCKS_DESC,
+          stock: baseStock
+        }];
+      }
+
+      let extra = [];
+      try {
+        extra = typeof p.variants_json === 'string'
+          ? JSON.parse(p.variants_json || '[]')
+          : (Array.isArray(p.variants_json) ? p.variants_json : []);
+      } catch {
+        extra = [];
+      }
+
+      if (!Array.isArray(extra) || extra.length === 0) {
+        extra = DEFAULT_EXTRA_VARIANTS[p.title] || [];
+      }
+
+      const list = [{
+        label: 'Main View',
+        title: baseTitle,
+        image_url: baseImg,
+        price_usd: baseUsd,
+        description: baseDesc,
+        stock: baseStock
+      }];
+
+      for (let i = 0; i < extra.length; i++) {
+        const v = extra[i] || {};
+        const vImg = escapeAttrUrl(v.image_url) || baseImg;
+        list.push({
+          label: v.label || `Option ${i + 2}`,
+          title: v.title || `${baseTitle} — ${v.label || `Option ${i + 2}`}`,
+          image_url: vImg,
+          price_usd: isSuit ? 48.0 : (v.price_usd !== undefined ? Number(v.price_usd) : baseUsd),
+          description: v.description || baseDesc,
+          stock: v.stock !== undefined ? Number(v.stock) : baseStock
+        });
+      }
+      return list;
+    }
+
+    function openProductGallery(productId) {
+      const p = products.find(item => Number(item.id) === Number(productId));
+      if (!p) return;
+      activeGalleryProduct = p;
+      const modal = document.getElementById('product-gallery-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      selectGalleryVariant(0);
+    }
+
+    function selectGalleryVariant(index) {
+      if (!activeGalleryProduct) return;
+      const variants = getProductVariants(activeGalleryProduct);
+      const v = variants[index] || variants[0];
+      const usd = Number(v.price_usd || 0);
+
+      document.getElementById('pgm-category').textContent = activeGalleryProduct.category || 'ALFAIZ Export';
+      document.getElementById('pgm-option-badge').textContent = `${v.label} (${index + 1} of ${variants.length})`;
+      document.getElementById('pgm-main-img').src = v.image_url;
+      document.getElementById('pgm-title').textContent = v.title;
+      document.getElementById('pgm-price').textContent = formatPrice(usd);
+      document.getElementById('pgm-desc').textContent = v.description;
+
+      const stockDisplay = v.stock !== undefined ? v.stock : (Number(activeGalleryProduct.stock) || 0);
+      document.getElementById('pgm-stock').textContent = `In Stock: ${stockDisplay} units`;
+
+      document.getElementById('pgm-multi-prices').innerHTML = `
+        <span>USD: ${fmtAmount(usd, '$')}</span>
+        <span>Lira: ${fmtAmount(usd * (rates.TRY || 50.9965), '₺')}</span>
+        <span>ETB: ${fmtAmount(usd * (rates.ETB || 164.6061), 'ETB ')}</span>
+        <span>Euro: ${fmtAmount(usd * (rates.EUR || 0.9255), '€')}</span>
+        <span>Pound: ${fmtAmount(usd * (rates.GBP || 0.772235), '£')}</span>
+        <span>AED: ${fmtAmount(usd * (rates.AED || 3.6725), 'AED ')}</span>
+        <span>SAR: ${fmtAmount(usd * (rates.SAR || 3.7613), 'SAR ')}</span>
+        <span>AUD: ${fmtAmount(usd * (rates.AUD || 1.5382), 'A$')}</span>
+      `;
+
+      document.getElementById('pgm-thumbs').innerHTML = variants.map((item, idx) => `
+        <button type="button" onclick="selectGalleryVariant(${idx})"
+          class="shrink-0 rounded-xl overflow-hidden border-2 transition text-left bg-navy-950 ${idx === index ? 'border-gold-400 scale-105' : 'border-slate-700 opacity-75 hover:opacity-100'}">
+          <img src="${item.image_url}" alt="${escapeHtml(item.label)}" class="w-16 h-16 object-cover" />
+          <span class="block text-[10px] px-1.5 py-0.5 text-slate-200 truncate max-w-[64px]">${escapeHtml(item.label)}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('pgm-add-btn').onclick = () => {
+        requireAuth(() => {
+          addCustomVariantToCart(activeGalleryProduct, v);
+          closeProductGallery();
+        });
+      };
+    }
+
+    function addCustomVariantToCart(product, variant) {
+      const unitUsd = Number(variant.price_usd ?? product.price_usd ?? 0);
+      const cartKey = `${product.id}::${variant.title}`;
+      const existing = cart.find(c => (c._cartKey || `${c.id}::${c.title}`) === cartKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          ...product,
+          _cartKey: cartKey,
+          id: product.id,
+          title: variant.title,
+          variant_label: variant.label || '',
+          image_url: variant.image_url,
+          priceUsd: unitUsd,
+          qty: 1
+        });
+      }
+      renderCart();
+      toggleCart(true);
+    }
+
+    function closeProductGallery() {
+      const modal = document.getElementById('product-gallery-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function loadProducts() {
+      const res = await fetch('/api/products');
+      const data = res.ok ? await res.json() : {};
+      products = Array.isArray(data) ? data : (data.products || []);
+      if (data.rates) {
+        rates = { ...rates, ...data.rates };
+      }
+      if (data.updatedAt) {
+        document.getElementById('rates-status').textContent =
+          `Daily global prices synced (${new Date(data.updatedAt).toLocaleString()}). Click any product image for more photos & options.`;
+      }
+      const categories = ['ALL', ...new Set(products.map(p => p.category).filter(Boolean))];
+      document.getElementById('category-filter').innerHTML = categories
+        .map(c => `<option value="${escapeHtml(c)}">${c === 'ALL' ? 'All Categories' : escapeHtml(c)}</option>`).join('');
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById('search-input').value.toLowerCase();
+      const cat = document.getElementById('category-filter').value;
+      const filtered = products.filter(p => {
+        const displayTitle = isCarpetOrSocksProduct(p) ? 'YAMA Classic Ribbed Crew Socks – Warm Cream' : String(p.title || '');
+        return (cat === 'ALL' || p.category === cat) && displayTitle.toLowerCase().includes(q);
+      });
+
+      document.getElementById('product-grid').innerHTML = filtered.map(p => {
+        const isSocks = isCarpetOrSocksProduct(p);
+        const isSuit = isTurkishSuitsProduct(p);
+        const displayTitle = isSocks ? 'YAMA Classic Ribbed Crew Socks – Warm Cream' : p.title;
+        const displayDesc = isSocks ? YAMA_SOCKS_DESC : (p.description || '');
+        const imgSrc = isSocks ? YAMA_SOCKS_IMG : escapeAttrUrl(p.image_url);
+        const baseUsd = isSocks ? 12.0 : (isSuit ? 48.0 : Number(p.base_price_usd ?? p.price_usd ?? p.price ?? 0));
+        const usdVal = baseUsd;
+        const tryVal = baseUsd * (rates.TRY || 50.9965);
+        const etbVal = baseUsd * (rates.ETB || 164.6061);
+        const eurVal = baseUsd * (rates.EUR || 0.9255);
+        const gbpVal = baseUsd * (rates.GBP || 0.772235);
+        const aedVal = baseUsd * (rates.AED || 3.6725);
+        const sarVal = baseUsd * (rates.SAR || 3.7613);
+        const audVal = baseUsd * (rates.AUD || 1.5382);
+        const stockNum = Number(p.stock) || 0;
+        const reorderNum = Number(p.reorder_point ?? 10);
+        const lowStock = stockNum <= reorderNum;
+        const variantCount = getProductVariants(p).length;
+
+        return `
+          <div class="glass rounded-3xl overflow-hidden flex flex-col justify-between border border-gold-500/20 hover:border-gold-400/60 transition group">
+            <div>
+              <div onclick="openProductGallery(${Number(p.id)})" class="relative cursor-pointer" title="Click to view gallery & options">
+                ${imgSrc ? `<img src="${imgSrc}" alt="${escapeHtml(displayTitle)}" class="w-full h-52 object-cover group-hover:scale-105 transition duration-500" />` : `<div class="w-full h-52 bg-navy-900 flex items-center justify-center text-xs text-slate-500">No Image</div>`}
+                ${p.badge ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-950/90 border border-gold-500/40 text-gold-300 text-xs font-bold">${escapeHtml(p.badge)}</span>` : ''}
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-navy-950/90 border border-gold-500/40 text-gold-300 text-[11px] font-semibold">
+                  ${variantCount} Photos / Options
+                </span>
+              </div>
+              <div class="px-5 pt-4 pb-2">
+                <span class="text-[11px] uppercase tracking-wider text-slate-400">${escapeHtml(p.category)} &bull; In Stock: ${stockNum}${lowStock ? ' (Low Stock)' : ''}</span>
+                <h3 onclick="openProductGallery(${Number(p.id)})" class="font-bold text-lg text-white mt-1 cursor-pointer hover:text-gold-300 transition">${escapeHtml(displayTitle)}</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Vendor: ${escapeHtml(p.vendor_name || 'ALFAIZ Istanbul Export Hub')}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-gold-500/15 bg-navy-950/60 space-y-3">
+              <div class="grid grid-cols-2 gap-x-2 gap-y-1 text-xs font-semibold text-gold-300">
+                <span>USD: ${fmtAmount(usdVal, '$')}</span>
+                <span>Lira: ${fmtAmount(tryVal, '₺')}</span>
+                <span>ETB: ${fmtAmount(etbVal, 'ETB ')}</span>
+                <span>Euro: ${fmtAmount(eurVal, '€')}</span>
+                <span>Pound: ${fmtAmount(gbpVal, '£')}</span>
+                <span>AED: ${fmtAmount(aedVal, 'AED ')}</span>
+                <span>SAR: ${fmtAmount(sarVal, 'SAR ')}</span>
+                <span>AUD: ${fmtAmount(audVal, 'A$')}</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                ${escapeHtml(displayDesc)}
+              </p>
+              <div class="flex gap-2">
+                <button type="button" onclick="openProductGallery(${Number(p.id)})" class="px-3 py-2.5 rounded-xl border border-gold-500/40 text-gold-300 font-bold text-xs hover:bg-gold-500/10">
+                  View Options
+                </button>
+                <button onclick="requireAuth(() => addToCart(${Number(p.id)}))" class="flex-1 py-2.5 rounded-xl btn-gold text-navy-950 font-bold text-xs">
+                  ${authToken ? 'Add to Cart' : 'Sign In to Order'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCart(open) {
+      const d = document.getElementById('cart-drawer');
+      d.classList.toggle('hidden', !open);
+      d.classList.toggle('flex', open);
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => Number(p.id) === Number(id));
+      if (!item) return;
+      const isSocks = isCarpetOrSocksProduct(item);
+      const isSuit = isTurkishSuitsProduct(item);
+      const displayTitle = isSocks ? 'YAMA Classic Ribbed Crew Socks – Warm Cream' : item.title;
+      const unitUsd = isSocks ? 12.0 : (isSuit ? 48.0 : Number(item.base_price_usd ?? item.price_usd ?? item.price ?? 0));
+      const cartKey = `${item.id}::${displayTitle}`;
+      const existing = cart.find(c => (c._cartKey || `${c.id}::${c.title}`) === cartKey);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...item, _cartKey: cartKey, id: item.id, title: displayTitle, image_url: isSocks ? YAMA_SOCKS_IMG : item.image_url, variant_label: '', priceUsd: unitUsd, qty: 1 });
+      renderCart();
+      toggleCart(true);
+    }
+
+    function applyPromo() {
+      if (document.getElementById('promo-input').value.trim().toUpperCase() === 'ALFAIZ10') {
+        discountRate = 0.10;
+        showToast('10% VIP Promo Applied!');
+        renderCart();
+      } else {
+        showToast('Invalid promo code. Try ALFAIZ10');
+      }
+    }
+
+    function renderCart() {
+      document.getElementById('cart-count').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotalUsd = cart.reduce((s, i) => s + Number(i.priceUsd ?? i.price ?? 0) * i.qty, 0) * (1 - discountRate);
+      document.getElementById('cart-total').textContent = formatPrice(subtotalUsd);
+      document.getElementById('cart-items').innerHTML = cart.length
+        ? cart.map((item, idx) => {
+          const unitUsd = Number(item.priceUsd ?? item.price ?? 0);
+          return `
+            <div class="bg-navy-950 p-3 rounded-xl border border-slate-700 flex items-center justify-between gap-3">
+              <div>
+                <p class="font-bold text-sm text-white">${escapeHtml(item.title)}</p>
+                <p class="text-xs text-gold-400">${formatPrice(unitUsd)} x ${Number(item.qty)}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="changeQty(${idx}, -1)" class="px-2 py-0.5 rounded bg-slate-800">-</button>
+                <span class="text-xs font-bold">${Number(item.qty)}</span>
+                <button type="button" onclick="changeQty(${idx}, 1)" class="px-2 py-0.5 rounded bg-slate-800">+</button>
+              </div>
+            </div>
+          `;
+        }).join('')
+        : '<p class="text-sm text-slate-400 text-center py-10">Your cart is empty.</p>';
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function setPaymentStatusBadge(status) {
+      const normalized = String(status || 'PENDING').toUpperCase();
+      const badge = document.getElementById('order-payment-badge');
+      if (!badge) return;
+
+      badge.textContent = normalized;
+      badge.dataset.paymentStatus = normalized;
+
+      if (normalized === 'PAID') {
+        badge.className =
+          'px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      } else if (normalized === 'FAILED' || normalized === 'CANCELLED') {
+        badge.className =
+          'px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      } else {
+        badge.className =
+          'px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40';
+      }
+    }
+
+    function dismissOrderConfirmation() {
+      const view = document.getElementById('order-confirmation-view');
+      if (view) view.classList.add('hidden');
+      sessionStorage.removeItem('alfaiz_pending_order_id');
+      const url = new URL(window.location.href);
+      url.searchParams.delete('order_id');
+      url.searchParams.delete('order_code');
+      url.searchParams.delete('checkout');
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    }
+
+    async function submitCheckout(event) {
+      event.preventDefault();
+
+      if (!authToken || !currentUser) {
+        requireAuth(() => toggleCart(true));
+        return;
+      }
+
+      if (!Array.isArray(cart) || cart.length === 0) {
+        showToast('Your cart is empty.');
+        return;
+      }
+
+      const btn = document.getElementById('checkout-submit-btn');
+      const originalLabel = btn ? btn.textContent : 'Pay by Card via Stripe';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Starting Stripe Checkout...';
+      }
+
+      try {
+        const promoVal = (document.getElementById('promo-input')?.value || '').trim();
+        const cityVal = (document.getElementById('chk-city')?.value || '').trim();
+        const payload = {
+          currency,
+          promoCode: promoVal,
+          shippingCity: cityVal,
+          items: cart.map((item) => ({
+            product_id: Number(item.id || item.product_id || item.productId),
+            id: Number(item.id || item.product_id || item.productId),
+            title: item.title || '',
+            variant_label: item.variant_label || '',
+            image_url: item.image_url || '',
+            price_usd: Number(item.priceUsd ?? item.price_usd ?? 0),
+            qty: Math.max(1, Number(item.qty || item.quantity || 1))
+          }))
+        };
+
+        const res = await fetch('/api/checkout/session', {
+          method: 'POST',
+          headers: authHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (res.status === 401) {
+          logoutCustomer();
+          return;
+        }
+        if (!res.ok || !data.url) {
+          throw new Error(data.error || 'Could not start card checkout.');
+        }
+
+        const createdOrderId = data.order_id || data.orderId;
+        if (createdOrderId) {
+          sessionStorage.setItem('alfaiz_pending_order_id', String(createdOrderId));
+        }
+        window.location.href = data.url;
+      } catch (err) {
+        showToast(err.message || 'Checkout failed.');
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = originalLabel;
+        }
+      }
+    }
+
+    async function checkReturnedOrderStatus() {
+      const params = new URLSearchParams(window.location.search);
+      const checkoutFlag = params.get('checkout');
+      const orderId = params.get('order_id') || sessionStorage.getItem('alfaiz_pending_order_id');
+
+      if (!orderId) return;
+
+      const view = document.getElementById('order-confirmation-view');
+      const heading = document.getElementById('order-status-heading');
+      const summary = document.getElementById('order-status-summary');
+
+      if (!view || !heading || !summary) return;
+      view.classList.remove('hidden');
+
+      if (!authToken) {
+        heading.textContent = `Order #${escapeHtml(orderId)}`;
+        summary.textContent = 'Sign in to your account to view the live payment_status of this order.';
+        setPaymentStatusBadge('PENDING');
+        return;
+      }
+
+      for (let i = 0; i < 4; i++) {
+        try {
+          const res = await fetch(`/api/orders/${encodeURIComponent(orderId)}`, {
+            headers: authHeaders()
+          });
+          if (!res.ok) {
+            heading.textContent = `Order #${escapeHtml(orderId)}`;
+            summary.textContent =
+              checkoutFlag === 'cancelled'
+                ? 'Card checkout was cancelled before payment completed.'
+                : 'Order status is still updating. Refresh in a moment.';
+            setPaymentStatusBadge(checkoutFlag === 'cancelled' ? 'CANCELLED' : 'PENDING');
+            return;
+          }
+
+          const order = await res.json();
+          const paymentStatus = String(order.payment_status || 'PENDING').toUpperCase();
+          const totalDisplay = `${Number(order.total_amount || 0).toFixed(2)} ${escapeHtml(order.currency || '')}`;
+
+          heading.textContent = `Order ${escapeHtml(order.order_code || `#${order.id}`)}`;
+          summary.textContent = `Total: ${totalDisplay} — Fulfillment: ${escapeHtml(order.status || 'Pending')}`;
+          setPaymentStatusBadge(paymentStatus);
+
+          if (paymentStatus === 'PAID') {
+            cart = [];
+            discountRate = 0;
+            if (typeof renderCart === 'function') renderCart();
+            if (typeof loadProducts === 'function') loadProducts();
+            sessionStorage.removeItem('alfaiz_pending_order_id');
+            return;
+          }
+        } catch {
+          // Retry briefly in case webhook is still arriving
+        }
+
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+      }
+    }
+
+    function previewMedia(e) {
+      const files = Array.from(e.target.files || []);
+      document.getElementById('media-preview').innerHTML = files.map(f => {
+        const url = escapeAttrUrl(URL.createObjectURL(f));
+        return f.type.startsWith('video/')
+          ? `<video src="${url}" controls class="h-24 w-full object-cover rounded-xl border border-gold-500/30"></video>`
+          : `<img src="${url}" alt="Preview" class="h-24 w-full object-cover rounded-xl border border-gold-500/30" />`;
+      }).join('');
+    }
+
+    async function submitSourcing(e) {
+      e.preventDefault();
+      if (!authToken) return requireAuth(() => {});
+      const fd = new FormData(e.target);
+      const payload = new FormData();
+      payload.append('product_name', fd.get('productName') || '');
+      payload.append('quantity', fd.get('quantity') || '1');
+      payload.append('target_budget', fd.get('targetBudget') || '');
+      payload.append('delivery_destination', fd.get('destination') || '');
+      payload.append('shipping_speed', fd.get('deliveryTier') || 'Express VIP Courier (2-4 Days)');
+      payload.append('notes', fd.get('specs') || '');
+      for (const file of (e.target.querySelector('input[type="file"]')?.files || [])) {
+        payload.append('media', file);
+      }
+
+      const res = await fetch('/api/sourcing', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: payload
+      });
+      const data = await res.json();
+      if (res.status === 401) return logoutCustomer();
+      if (res.ok && (data.success || data.ok)) {
+        e.target.reset();
+        document.getElementById('media-preview').innerHTML = '';
+        showToast(`Uploaded privately! Request ID: #${data.id || ''}`);
+        loadMyPrivateActivity();
+      } else {
+        showToast(data.error || 'Sourcing upload failed');
+      }
+    }
+
+    async function initiatePhoneCall(phoneNumber, label) {
+      requireAuth(async () => {
+        try {
+          await fetch('/api/contact', {
+            method: 'POST',
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+              channel: 'PHONE_CALL',
+              department: label,
+              subject: 'Outbound Direct Call',
+              message: `Customer initiated direct call to ${phoneNumber}`
+            })
+          });
+          loadMyPrivateActivity();
+        } catch {}
+        window.location.href = `tel:${phoneNumber}`;
+      });
+    }
+
+    function openCallModal() { document.getElementById('call-modal').classList.replace('hidden', 'flex'); }
+    function openEmailModal() { document.getElementById('email-modal').classList.replace('hidden', 'flex'); }
+
+    async function submitContact(e, channel) {
+      e.preventDefault();
+      if (!authToken) return requireAuth(() => {});
+      const payload = Object.fromEntries(new FormData(e.target));
+      payload.channel = channel;
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (res.status === 401) return logoutCustomer();
+      if (res.ok && (data.success || data.ok)) {
+        e.target.reset();
+        closeModal(channel === 'CALLBACK' ? 'call-modal' : 'email-modal');
+        showToast(`${channel === 'CALLBACK' ? 'Callback requested' : 'Email sent'}! Ticket: ${data.ticketCode || ''}`);
+        loadMyPrivateActivity();
+      } else {
+        showToast(data.error || 'Could not submit request');
+      }
+    }
+
+    async function loadMyPrivateActivity() {
+      if (!authToken) return;
+      try {
+        const ordersRes = await fetch('/api/my-orders', { headers: authHeaders() });
+        if (ordersRes.status === 401) return logoutCustomer();
+        const ordersData = ordersRes.ok ? await ordersRes.json() : { orders: [] };
+        const orders = Array.isArray(ordersData.orders) ? ordersData.orders : [];
+
+        document.getElementById('my-orders-list').innerHTML = orders.length
+          ? orders.map(o => {
+            const items = Array.isArray(o.items) ? o.items : [];
+            const itemsPreview = items.map(it => {
+              const imgUrl = escapeAttrUrl(it.image_url);
+              return `
+                <div class="flex items-center gap-2 pt-1.5 border-t border-slate-800/80">
+                  ${imgUrl ? `<img src="${imgUrl}" alt="${escapeHtml(it.title)}" class="w-10 h-10 rounded-lg object-cover border border-slate-700 shrink-0" onerror="this.style.display='none'" />` : ''}
+                  <div class="min-w-0">
+                    <p class="text-[11px] font-semibold text-white truncate">${escapeHtml(it.title || 'Product')}</p>
+                    <p class="text-[10px] text-slate-400">${it.variant_label ? escapeHtml(it.variant_label) + ' &bull; ' : ''}Qty: ${Number(it.qty || 1)}</p>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            return `
+              <div class="p-3 rounded-xl bg-navy-900 border border-slate-700 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-gold-300">${escapeHtml(o.order_code)} &bull; ${fmtAmount(o.total_amount, `${o.currency || 'USD'} `)}</span>
+                  <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${paymentBadgeStyle(o.payment_status)}">${escapeHtml(o.payment_status || 'UNPAID')}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-slate-300">${escapeHtml(o.status || 'Pending')}</p>
+                  <a href="/track.html?code=${encodeURIComponent(o.order_code)}" class="text-emerald-300 hover:underline font-bold">Track Order &rarr;</a>
+                </div>
+                ${itemsPreview}
+                ${o.exception_flag ? `<p class="text-amber-300 text-[11px] font-semibold">Alert: ${escapeHtml(o.exception_flag)} — ${escapeHtml(o.exception_note || '')}</p>` : ''}
+              </div>
+            `;
+          }).join('')
+          : '<p class="text-slate-500">No orders in your account yet.</p>';
+      } catch {
+        document.getElementById('my-orders-list').innerHTML = '<p class="text-slate-500">Unable to load orders right now.</p>';
+      }
+    }
+
+    async function trackOrder(e) {
+      e.preventDefault();
+      const code = document.getElementById('track-input').value.trim();
+      const box = document.getElementById('track-result');
+      const res = await fetch(`/api/orders/track/${encodeURIComponent(code)}`);
+      const json = await res.json();
+      box.classList.remove('hidden');
+
+      if (!res.ok) {
+        box.innerHTML = `<p class="text-rose-400 font-semibold">${escapeHtml(json.error || 'Record not found')}</p>`;
+        return;
+      }
+
+      const steps = Array.isArray(json.milestones) && json.milestones.length ? json.milestones : ORDER_MILESTONES;
+      const currentIdx = steps.findIndex(m => String(m).toLowerCase() === String(json.status || '').toLowerCase());
+      const isCanceled = String(json.status || '').toLowerCase() === 'canceled';
+
+      const alertsHtml = Array.isArray(json.exception_alerts) && json.exception_alerts.length
+        ? `<div class="space-y-2">${json.exception_alerts.map(a => `
+            <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs font-semibold">
+              Exception Alert (${escapeHtml(a.type)}): ${escapeHtml(a.message)}
+            </div>
+          `).join('')}</div>`
+        : '';
+
+      const items = Array.isArray(json.items) ? json.items : [];
+      const itemsHtml = items.length
+        ? items.map(it => {
+          const imgUrl = escapeAttrUrl(it.image_url);
+          return `
+            <div class="flex items-center justify-between gap-3 py-2 border-b border-slate-800 last:border-b-0 text-xs">
+              <div class="flex items-center gap-3 min-w-0">
+                ${imgUrl ? `<img src="${imgUrl}" alt="${escapeHtml(it.title)}" class="w-11 h-11 rounded-lg object-cover border border-slate-700 shrink-0" onerror="this.style.display='none'" />` : ''}
+                <div class="min-w-0">
+                  <p class="font-semibold text-white truncate">${escapeHtml(it.title)}</p>
+                  <p class="text-slate-400">${it.variant_label ? `Variant: ${escapeHtml(it.variant_label)} &bull; ` : ''}Qty: ${Number(it.qty || 1)}</p>
+                </div>
+              </div>
+              <span class="font-bold text-gold-300 shrink-0">${fmtAmount(Number(it.qty || 1) * Number(it.unit_amount_major || 0), `${json.currency || 'USD'} `)}</span>
+            </div>
+          `;
+        }).join('')
+        : '<p class="text-xs text-slate-400">No itemized product breakdown recorded.</p>';
+
+      const history = Array.isArray(json.tracking_history) ? json.tracking_history : [];
+      const historyHtml = history.slice().reverse().map(h => `
+        <li class="border-l-2 border-gold-500/60 pl-3 py-0.5">
+          <p class="font-bold text-white text-xs">${escapeHtml(h.status)} <span class="font-normal text-slate-400">&mdash; ${escapeHtml(h.location || '')}</span></p>
+          <p class="text-slate-300 text-xs">${escapeHtml(h.note || '')}</p>
+          <p class="text-[11px] text-slate-500">${h.timestamp ? escapeHtml(new Date(h.timestamp).toLocaleString()) : ''}</p>
+        </li>
+      `).join('');
+
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+          <div>
+            <p class="text-emerald-300 font-bold text-base">Order ${escapeHtml(json.order_code || code)} &bull; ${escapeHtml(json.status || 'Pending')}</p>
+            <p class="text-xs text-slate-400">Order Date: ${json.created_at ? escapeHtml(new Date(json.created_at).toLocaleString()) : 'N/A'} &bull; Carrier: ${escapeHtml(json.carrier || 'ALFAIZ Express Logistics')} (${escapeHtml(json.tracking_number || 'Pending AWB')})</p>
+          </div>
+          <span class="px-3 py-1 rounded-full border text-xs font-extrabold ${paymentBadgeStyle(json.payment_status)}">${escapeHtml(json.payment_status || 'UNPAID')}</span>
+        </div>
+
+        ${alertsHtml}
+
+        <div class="grid md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-navy-900/80 border border-slate-800">
+            <p class="text-slate-400 uppercase font-bold text-[10px]">Customer Details</p>
+            <p class="font-semibold text-white mt-1">${escapeHtml(json.customer_name || 'Customer')}</p>
+            <p class="text-slate-300">${escapeHtml(json.customer_email || '')}</p>
+            <p class="text-slate-400">Destination: ${escapeHtml(json.shipping_city || 'Global Delivery')}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-navy-900/80 border border-slate-800">
+            <p class="text-slate-400 uppercase font-bold text-[10px]">Vendor &amp; Delivery</p>
+            <p class="font-semibold text-white mt-1">${escapeHtml(json.vendor_name || 'ALFAIZ Istanbul Export Hub')}</p>
+            <p class="text-slate-300">Est. Delivery: ${escapeHtml(json.estimated_delivery || '3-7 Business Days')}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-navy-900/80 border border-slate-800">
+            <p class="text-slate-400 uppercase font-bold text-[10px]">Invoice &amp; Payment</p>
+            <p class="font-bold text-gold-300 text-sm mt-1">Total: ${fmtAmount(json.total_amount, `${json.currency || 'USD'} `)}</p>
+            <p class="text-slate-300">Paid: ${fmtAmount(json.amount_paid, `${json.currency || 'USD'} `)}</p>
+            <p class="text-slate-400">Status: ${escapeHtml(json.payment_status || 'UNPAID')}</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[11px] uppercase font-bold text-slate-400 mb-2">Fulfillment &amp; Transit Milestones</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 text-[11px] text-center">
+            ${steps.map((st, idx) => {
+              let cls = 'bg-navy-900 text-slate-400 border-slate-800';
+              if (isCanceled && String(st).toLowerCase() === 'canceled') {
+                cls = 'bg-rose-500/20 text-rose-200 border-rose-500/50 font-bold';
+              } else if (!isCanceled && String(st).toLowerCase() !== 'canceled' && idx <= Math.max(0, currentIdx)) {
+                cls = 'bg-emerald-500/20 text-emerald-200 border-emerald-500/50 font-bold';
+              }
+              return `<div class="px-2 py-1.5 rounded-lg border ${cls}">${escapeHtml(st)}</div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[11px] uppercase font-bold text-slate-400 mb-1">Items &amp; Quantities</p>
+          <div class="p-3 rounded-xl bg-navy-900/80 border border-slate-800">${itemsHtml}</div>
+        </div>
+
+        <div>
+          <p class="text-[11px] uppercase font-bold text-slate-400 mb-2">Shipment Activity Log</p>
+          <ol class="space-y-2.5">${historyHtml}</ol>
+        </div>
+      `;
+    }
+
+    function openAuthModal(tab) {
+      document.getElementById('auth-modal').classList.replace('hidden', 'flex');
+      switchAuthTab(tab);
+    }
+    function closeModal(id) { document.getElementById(id).classList.replace('flex', 'hidden'); }
+
+    function switchAuthTab(tab) {
+      const isReg = tab === 'register';
+      document.getElementById('register-form').classList.toggle('hidden', !isReg);
+      document.getElementById('login-form').classList.toggle('hidden', isReg);
+      document.getElementById('tab-register').className = isReg ? 'py-2 rounded-lg text-xs font-bold bg-gold-500 text-navy-950' : 'py-2 rounded-lg text-xs font-bold text-slate-300';
+      document.getElementById('tab-login').className = !isReg ? 'py-2 rounded-lg text-xs font-bold bg-gold-500 text-navy-950' : 'py-2 rounded-lg text-xs font-bold text-slate-300';
+      document.getElementById('auth-msg').textContent = '';
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const raw = Object.fromEntries(new FormData(e.target));
+      const phonePart = String(document.getElementById('reg-phone').value || '').trim();
+      const codePart = String(document.getElementById('reg-code').value || '').trim();
+      const payload = {
+        full_name: String(raw.fullName || '').trim(),
+        name: String(raw.fullName || '').trim(),
+        email: String(raw.email || '').trim(),
+        phone: phonePart ? `${codePart} ${phonePart}` : 'N/A',
+        password: String(raw.password || '')
+      };
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.token && data.user) {
+          completeAuthSession(data.token, data.user);
+          showToast(`Account created! Welcome, ${getUserDisplayName(data.user)}.`);
+        } else {
+          document.getElementById('auth-msg').textContent = data.error || 'Registration failed';
+        }
+      } catch (err) {
+        document.getElementById('auth-msg').textContent = err.message || 'Network error during registration';
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const payload = Object.fromEntries(new FormData(e.target));
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.token && data.user) {
+          completeAuthSession(data.token, data.user);
+          showToast(`Signed in as ${getUserDisplayName(data.user)}`);
+        } else {
+          document.getElementById('auth-msg').textContent = data.error || 'Sign in failed';
+          document.getElementById('auth-box').classList.add('animate-shake');
+          setTimeout(() => document.getElementById('auth-box').classList.remove('animate-shake'), 400);
+        }
+      } catch (err) {
+        document.getElementById('auth-msg').textContent = err.message || 'Network error during sign in';
+      }
+    }
+
+    function completeAuthSession(token, user) {
+      authToken = token;
+      currentUser = user;
+      localStorage.setItem('alfaiz_token', token);
+      localStorage.setItem('alfaiz_user', JSON.stringify(user));
+      closeModal('auth-modal');
+      updateAuthUI();
+      loadMyPrivateActivity();
+      if (typeof pendingAction === 'function') {
+        const fn = pendingAction;
+        pendingAction = null;
+        fn();
+      }
+    }
+
+    function logoutCustomer() {
+      authToken = '';
+      currentUser = null;
+      cart = [];
+      localStorage.removeItem('alfaiz_token');
+      localStorage.removeItem('alfaiz_user');
+      renderCart();
+      updateAuthUI();
+      showToast('Signed out. Your private data is now locked.');
+    }
+
+    function updateAuthUI() {
+      const signedIn = Boolean(authToken && currentUser);
+      const displayName = getUserDisplayName(currentUser);
+      document.getElementById('auth-btn').textContent = signedIn ? `Signed In: ${displayName}` : 'Create Account / Sign In';
+      document.getElementById('logout-btn').classList.toggle('hidden', !signedIn);
+      document.getElementById('private-vault-content').classList.toggle('hidden', !signedIn);
+      document.getElementById('vault-actions').classList.toggle('hidden', signedIn);
+      document.getElementById('vault-subtitle').textContent = signedIn
+        ? `Showing private records belonging only to ${displayName} (${currentUser.email || ''}).`
+        : 'Sign in to view your private activity. No other customer can view your records.';
+
+      const lockBadge = document.getElementById('sourcing-lock-badge');
+      lockBadge.textContent = signedIn ? `Unlocked for ${displayName}` : 'Sign In Required to Upload';
+      lockBadge.className = signedIn
+        ? 'px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold'
+        : 'px-3.5 py-1.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold';
+
+      renderProducts();
+    }
+
+    updateAuthUI();
+    loadProducts();
+    if (authToken) loadMyPrivateActivity();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      checkReturnedOrderStatus();
+    });
+  </script>
+</body>
+</html>

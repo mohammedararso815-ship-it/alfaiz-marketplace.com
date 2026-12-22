@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALFAIZ — Executive Admin Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#07172C] text-slate-100 min-h-screen font-sans">
+  <!-- Login Gate -->
+  <div id="gate" class="fixed inset-0 bg-[#07172C] flex items-center justify-center p-4 z-50">
+    <div class="bg-[#0B2545] border border-[#D4AF37]/40 rounded-2xl p-8 max-w-md w-full shadow-2xl">
+      <h1 class="text-2xl font-bold text-[#D4AF37] mb-2">ALFAIZ Admin Center</h1>
+      <p class="text-sm text-slate-300 mb-6">Enter your Admin Passkey to manage orders, milestones, inventory reorder points, exception alerts, and uploaded media.</p>
+      <input id="passkey-input" type="password" autocomplete="current-password" placeholder="Default: ALFAIZ-ADMIN-2026"
+        onkeydown="if(event.key==='Enter') unlockAdmin()"
+        class="w-full px-4 py-3 rounded-xl bg-[#07172C] border border-slate-600 text-white mb-4 focus:outline-none focus:border-[#D4AF37]" />
+      <button onclick="unlockAdmin()"
+        class="w-full py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#B89225] text-[#07172C] font-bold hover:opacity-95 transition">
+        Unlock Command Center
+      </button>
+      <p id="gate-error" class="text-rose-400 text-xs mt-3 hidden">Invalid passkey. Check server/.env and restart node server.js.</p>
+    </div>
+  </div>
+
+  <!-- Dashboard Header -->
+  <header class="bg-[#0B2545] border-b border-[#D4AF37]/30 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <span class="text-xs uppercase tracking-widest text-[#D4AF37]">ALFAIZ Global Marketplace</span>
+      <h1 class="text-xl font-bold">Executive Operations Dashboard</h1>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="loadDashboard()" class="px-4 py-2 rounded-lg bg-[#D4AF37] text-[#07172C] font-semibold text-sm">Refresh Data</button>
+      <a href="/track.html" target="_blank" class="px-4 py-2 rounded-lg border border-emerald-400/50 text-emerald-300 text-sm font-semibold hover:bg-emerald-500/10">Track Orders</a>
+      <button onclick="logoutAdmin()" class="px-4 py-2 rounded-lg border border-rose-500/40 text-rose-300 text-sm hover:bg-rose-500/10">Lock</button>
+      <a href="/" class="px-4 py-2 rounded-lg border border-[#D4AF37]/40 text-sm hover:bg-white/5">View Storefront</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-6 space-y-8">
+    <!-- Action Status Banner -->
+    <div id="admin-action-status" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl border"></div>
+
+    <!-- Exception, Unpaid Invoice & Low-Stock Alert Banner -->
+    <section id="admin-alerts-banner" class="bg-amber-500/10 border border-amber-400/40 rounded-2xl p-5 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-amber-300">Active Exception, Payment &amp; Inventory Reorder Alerts</h2>
+        <span id="stat-alerts" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 text-xs font-bold">0 Alerts</span>
+      </div>
+      <ul id="admin-alerts-list" class="list-disc pl-5 space-y-1 text-xs text-amber-100"></ul>
+    </section>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-[#0B2545] p-5 rounded-2xl border border-[#D4AF37]/20">
+        <p class="text-xs text-slate-400">Custom Photo/Video Requests</p>
+        <p id="stat-sourcing" class="text-3xl font-bold text-[#D4AF37] mt-1">0</p>
+      </div>
+      <div class="bg-[#0B2545] p-5 rounded-2xl border border-[#D4AF37]/20">
+        <p class="text-xs text-slate-400">Store Orders</p>
+        <p id="stat-orders" class="text-3xl font-bold text-emerald-400 mt-1">0</p>
+      </div>
+      <div class="bg-[#0B2545] p-5 rounded-2xl border border-[#D4AF37]/20">
+        <p class="text-xs text-slate-400">Emails &amp; Callbacks</p>
+        <p id="stat-tickets" class="text-3xl font-bold text-sky-400 mt-1">0</p>
+      </div>
+      <div class="bg-[#0B2545] p-5 rounded-2xl border border-[#D4AF37]/20">
+        <p class="text-xs text-slate-400">VIP Members</p>
+        <p id="stat-users" class="text-3xl font-bold text-amber-200 mt-1">0</p>
+      </div>
+    </div>
+
+    <!-- Store Orders, Milestones, Invoices & Exceptions -->
+    <section class="bg-[#0B2545] rounded-2xl border border-[#D4AF37]/25 p-6 space-y-4">
+      <h2 class="text-lg font-bold text-[#D4AF37]">Store Orders, Milestones, Invoices &amp; Exception Flags (TRY / USD)</h2>
+      <div id="orders-list" class="space-y-4 text-sm"></div>
+    </section>
+
+    <!-- Inventory Stock & Reorder Points -->
+    <section class="bg-[#0B2545] rounded-2xl border border-[#D4AF37]/25 p-6 space-y-4">
+      <h2 class="text-lg font-bold text-[#D4AF37]">Inventory Stock &amp; Reorder Points</h2>
+      <div id="inventory-list" class="overflow-x-auto text-sm"></div>
+    </section>
+
+    <!-- Custom Sourcing Media Uploads -->
+    <section class="bg-[#0B2545] rounded-2xl border border-[#D4AF37]/25 p-6">
+      <h2 class="text-lg font-bold text-[#D4AF37] mb-4">Custom Product Photo &amp; Video Orders</h2>
+      <div id="sourcing-list" class="grid md:grid-cols-2 gap-4 text-sm"></div>
+    </section>
+
+    <!-- Direct Emails & Callback Queue -->
+    <section class="bg-[#0B2545] rounded-2xl border border-[#D4AF37]/25 p-6">
+      <h2 class="text-lg font-bold text-[#D4AF37] mb-4">Direct Email &amp; Callback Queue</h2>
+      <div id="tickets-list" class="space-y-3 text-sm"></div>
+    </section>
+
+    <!-- Registered VIP Users -->
+    <section class="bg-[#0B2545] rounded-2xl border border-[#D4AF37]/25 p-6">
+      <h2 class="text-lg font-bold text-[#D4AF37] mb-4">Registered VIP Customers</h2>
+      <div id="users-list" class="overflow-x-auto text-sm"></div>
+    </section>
+
+    <!-- Admin Security / Passkey Settings -->
+    <section class="bg-[#0B2545] rounded-2xl border border-[#D4AF37]/25 p-6">
+      <h2 class="text-lg font-bold text-[#D4AF37] mb-2">Admin Security — Change Passkey</h2>
+      <p class="text-xs text-slate-300 mb-4">Updates <code class="text-[#D4AF37]">ADMIN_PASSKEY</code> in <code class="text-[#D4AF37]">server/.env</code> immediately.</p>
+      <form onsubmit="changeAdminPasskey(event)" class="flex flex-wrap gap-3 max-w-lg">
+        <input id="new-passkey-input" type="password" autocomplete="new-password" required minlength="6" placeholder="New passkey (min 6 chars)"
+          class="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl bg-[#07172C] border border-slate-600 text-sm text-white focus:outline-none focus:border-[#D4AF37]" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#D4AF37] text-[#07172C] font-bold text-sm hover:opacity-95">
+          Update Passkey
+        </button>
+      </form>
+      <p id="passkey-status" class="text-xs mt-3 hidden"></p>
+    </section>
+  </main>
+
+  <script>
+    const FULFILLMENT_MILESTONES = [
+      'Pending',
+      'Preparing / Packed',
+      'Shipped',
+      'In Transit',
+      'Out for Delivery',
+      'Delivered',
+      'Canceled'
+    ];
+
+    let adminKey = sessionStorage.getItem('alfaiz_admin_key') || '';
+    if (adminKey) loadDashboard();
+
+    function setAdminActionStatus(msg, isError = false) {
+      const el = document.getElementById('admin-action-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.className = isError
+        ? 'text-xs font-semibold px-4 py-2.5 rounded-xl border bg-rose-500/15 border-rose-500/40 text-rose-300'
+        : 'text-xs font-semibold px-4 py-2.5 rounded-xl border bg-emerald-500/15 border-emerald-500/40 text-emerald-300';
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function escapeAttrUrl(raw) {
+      const clean = String(raw ?? '').trim();
+      if (/^(https?:\/\/|\/)/i.test(clean)) return clean.replace(/"/g, '&quot;');
+      return '';
+    }
+
+    function parseMediaFiles(raw) {
+      if (Array.isArray(raw)) return raw;
+      if (typeof raw === 'string' && raw.trim()) {
+        try {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+      return [];
+    }
+
+    function parseOrderItems(raw) {
+      if (Array.isArray(raw)) return raw;
+      if (typeof raw === 'string' && raw.trim()) {
+        try {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+      return [];
+    }
+
+    function renderOrderItemsHtml(order) {
+      const items = Array.isArray(order.items) ? order.items : parseOrderItems(order.items_json);
+      if (!items.length) {
+        return '<p class="text-xs text-slate-500">No itemized lines recorded</p>';
+      }
+      return `
+        <div class="grid sm:grid-cols-2 gap-2 pt-2">
+          ${items.map((it) => {
+            const imgUrl = escapeAttrUrl(it.image_url);
+            const imgTag = imgUrl
+              ? `<img src="${imgUrl}" alt="${escapeHtml(it.title)}" class="w-12 h-12 rounded-lg object-cover border border-slate-600 shrink-0" onerror="this.style.display='none'" />`
+              : `<div class="w-12 h-12 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] text-slate-500 shrink-0">No Img</div>`;
+            const variantHtml = it.variant_label
+              ? `<p class="text-[11px] text-[#D4AF37]">Variant: ${escapeHtml(it.variant_label)}</p>`
+              : '';
+            return `
+              <div class="flex items-center gap-2.5 p-2 rounded-lg bg-[#0B2545]/80 border border-slate-700">
+                ${imgTag}
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-white truncate">${escapeHtml(it.title || 'Product')}</p>
+                  ${variantHtml}
+                  <p class="text-[11px] text-slate-400">Qty: ${Number(it.qty || 1)} &bull; Unit: ${Number(it.unit_amount_major || 0).toFixed(2)} ${escapeHtml(order.currency || '')}</p>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    async function unlockAdmin() {
+      adminKey = document.getElementById('passkey-input').value.trim();
+      const ok = await loadDashboard();
+      if (ok) {
+        sessionStorage.setItem('alfaiz_admin_key', adminKey);
+      } else {
+        document.getElementById('gate-error').classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem('alfaiz_admin_key');
+      adminKey = '';
+      document.getElementById('passkey-input').value = '';
+      document.getElementById('gate').classList.remove('hidden');
+    }
+
+    async function loadDashboard() {
+      const res = await fetch('/api/admin/overview', {
+        headers: { 'x-admin-passkey': adminKey }
+      });
+      if (!res.ok) return false;
+
+      document.getElementById('gate').classList.add('hidden');
+      document.getElementById('gate-error').classList.add('hidden');
+      const data = await res.json();
+
+      const orders = Array.isArray(data.orders) ? data.orders : [];
+      const products = Array.isArray(data.products) ? data.products : [];
+      const sourcing = Array.isArray(data.sourcingRequests)
+        ? data.sourcingRequests
+        : (Array.isArray(data.sourcing) ? data.sourcing : []);
+      const tickets = Array.isArray(data.tickets) ? data.tickets : [];
+      const users = Array.isArray(data.users) ? data.users : [];
+
+      document.getElementById('stat-sourcing').textContent = sourcing.length;
+      document.getElementById('stat-orders').textContent = orders.length;
+      document.getElementById('stat-tickets').textContent = tickets.length;
+      document.getElementById('stat-users').textContent = users.length;
+
+      const alertMessages = [];
+
+      document.getElementById('orders-list').innerHTML = orders.length
+        ? orders.map(o => {
+          if (Array.isArray(o.exception_alerts)) {
+            for (const ex of o.exception_alerts) {
+              alertMessages.push(`Order ${o.order_code}: [${ex.type}] ${ex.message}`);
+            }
+          }
+          if (String(o.payment_status || '').toUpperCase() !== 'PAID') {
+            alertMessages.push(`Invoice ${o.order_code} (${o.customer_name || 'Customer'}) is ${o.payment_status || 'UNPAID'} — ${o.total_amount} ${o.currency}`);
+          }
+
+          const payVal = String(o.payment_status || 'UNPAID').toUpperCase();
+          const excVal = String(o.exception_flag || '');
+
+          return `
+            <div data-order-row="${Number(o.id)}" class="bg-[#07172C] p-4 rounded-xl border border-slate-700 space-y-3">
+              <div class="flex flex-wrap justify-between items-start gap-3">
+                <div class="space-y-1 flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-[#D4AF37]">${escapeHtml(o.order_code)}</span>
+                    <span class="text-xs text-slate-400">${o.created_at ? escapeHtml(new Date(o.created_at).toLocaleString()) : ''}</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-800 text-xs text-emerald-300 font-semibold">${escapeHtml(o.status || 'Pending')}</span>
+                  </div>
+                  <p class="text-slate-200 text-xs">
+                    Customer: <strong>${escapeHtml(o.customer_name || 'Customer')}</strong> (${escapeHtml(o.customer_email || 'N/A')} &bull; ${escapeHtml(o.customer_phone || 'N/A')}) &bull; City: ${escapeHtml(o.shipping_city || 'N/A')}
+                  </p>
+                  <p class="text-slate-400 text-xs">
+                    Vendor: <strong class="text-slate-200">${escapeHtml(o.vendor_name || 'ALFAIZ Istanbul Export Hub')}</strong> &bull; Carrier: ${escapeHtml(o.carrier || 'ALFAIZ Express')} (${escapeHtml(o.tracking_number || 'N/A')}) &bull; Total: <strong class="text-emerald-400">${escapeHtml(o.total_amount)} ${escapeHtml(o.currency)}</strong>
+                  </p>
+                  ${renderOrderItemsHtml(o)}
+                </div>
+                <div class="flex items-center gap-3">
+                  <a href="/track.html?code=${encodeURIComponent(o.order_code)}" target="_blank" class="text-xs font-bold text-[#D4AF37] hover:underline">Track</a>
+                  <button onclick="deleteRow('orders', ${Number(o.id)})" class="text-xs text-rose-400 hover:underline">Delete</button>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2 pt-2 border-t border-slate-800 text-xs">
+                <select class="ord-milestone px-2.5 py-2 rounded-lg bg-[#0B2545] border border-slate-600 text-white">
+                  ${FULFILLMENT_MILESTONES.map(m =>
+                    `<option value="${escapeHtml(m)}" ${String(o.status || '').toLowerCase() === m.toLowerCase() ? 'selected' : ''}>${escapeHtml(m)}</option>`
+                  ).join('')}
+                </select>
+                <select class="ord-payment px-2.5 py-2 rounded-lg bg-[#0B2545] border border-slate-600 text-white">
+                  ${['UNPAID', 'PARTIALLY_PAID', 'PAID'].map(st =>
+                    `<option value="${st}" ${payVal === st ? 'selected' : ''}>${st}</option>`
+                  ).join('')}
+                </select>
+                <input class="ord-location px-2.5 py-2 rounded-lg bg-[#0B2545] border border-slate-600 text-white" placeholder="Hub / Transit Location" value="Istanbul International Hub" />
+                <select class="ord-exc-flag px-2.5 py-2 rounded-lg bg-[#0B2545] border border-slate-600 text-white">
+                  <option value="" ${excVal === '' ? 'selected' : ''}>No Exception</option>
+                  <option value="DELAY" ${excVal === 'DELAY' ? 'selected' : ''}>Delay</option>
+                  <option value="STOCK_SHORTAGE" ${excVal === 'STOCK_SHORTAGE' ? 'selected' : ''}>Stock Shortage</option>
+                  <option value="FAILED_DELIVERY" ${excVal === 'FAILED_DELIVERY' ? 'selected' : ''}>Failed Delivery Attempt</option>
+                </select>
+                <div class="flex gap-2">
+                  <input class="ord-exc-note flex-1 px-2.5 py-2 rounded-lg bg-[#0B2545] border border-slate-600 text-white" placeholder="Exception note..." value="${escapeHtml(o.exception_note || '')}" />
+                  <button type="button" onclick="saveOrderTracking(${Number(o.id)})" class="px-3 py-2 rounded-lg bg-[#D4AF37] text-[#07172C] font-bold shrink-0">Save</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')
+        : '<p class="text-slate-400">No store orders yet.</p>';
+
+      document.getElementById('inventory-list').innerHTML = products.length
+        ? `<table class="w-full text-left">
+            <thead>
+              <tr class="text-slate-400 border-b border-slate-700 text-xs">
+                <th class="py-2 pr-3">Product</th>
+                <th class="py-2 pr-3">Vendor</th>
+                <th class="py-2 pr-3">Stock</th>
+                <th class="py-2 pr-3">Reorder Point</th>
+                <th class="py-2 pr-3">Status</th>
+                <th class="py-2">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${products.map(p => {
+                const stockNum = Number(p.stock) || 0;
+                const reorderNum = Number(p.reorder_point ?? 10);
+                const low = stockNum <= reorderNum;
+                if (low) {
+                  alertMessages.push(`Low Stock: "${p.title}" has ${stockNum} units left (reorder point: ${reorderNum})`);
+                }
+                return `
+                  <tr data-prod-row="${Number(p.id)}" class="border-b border-slate-800">
+                    <td class="py-2.5 pr-3 font-medium text-white">${escapeHtml(p.title)}</td>
+                    <td class="py-2.5 pr-3 text-xs text-slate-400">${escapeHtml(p.vendor_name || 'ALFAIZ Istanbul Export Hub')}</td>
+                    <td class="py-2.5 pr-3"><input type="number" min="0" class="inv-stock w-20 px-2 py-1 rounded bg-[#07172C] border border-slate-600 text-xs" value="${stockNum}" /></td>
+                    <td class="py-2.5 pr-3"><input type="number" min="0" class="inv-reorder w-20 px-2 py-1 rounded bg-[#07172C] border border-slate-600 text-xs" value="${reorderNum}" /></td>
+                    <td class="py-2.5 pr-3">
+                      <span class="px-2 py-0.5 rounded-full text-xs font-bold ${low ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                        ${low ? 'Reorder Alert' : 'In Stock'}
+                      </span>
+                    </td>
+                    <td class="py-2.5">
+                      <button type="button" onclick="saveProductInventory(${Number(p.id)})" class="px-3 py-1 rounded bg-[#D4AF37] text-[#07172C] font-bold text-xs">Save</button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>`
+        : '<p class="text-slate-400">No products in catalog.</p>';
+
+      const uniqueAlerts = [...new Set(alertMessages)];
+      document.getElementById('stat-alerts').textContent = `${uniqueAlerts.length} ${uniqueAlerts.length === 1 ? 'Alert' : 'Alerts'}`;
+      document.getElementById('admin-alerts-list').innerHTML = uniqueAlerts.length
+        ? uniqueAlerts.map(msg => `<li>${escapeHtml(msg)}</li>`).join('')
+        : '<li class="text-emerald-300 list-none -ml-5">All orders, invoices, and inventory reorder points are currently clear.</li>';
+
+      document.getElementById('sourcing-list').innerHTML = sourcing.length
+        ? sourcing.map(s => {
+          const mediaList = parseMediaFiles(s.media_files);
+          return `
+          <div class="bg-[#07172C] p-4 rounded-xl border border-slate-700 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-[#D4AF37]">${escapeHtml(s.tracking_code || ('SRC-' + s.id))} — ${escapeHtml(s.product_name)}</span>
+              <button onclick="deleteRow('sourcing_requests', ${Number(s.id)})" class="text-xs text-rose-400 hover:underline">Delete</button>
+            </div>
+            <p class="text-slate-300">Qty: ${Number(s.quantity || 1)} | Budget: ${escapeHtml(s.target_budget || 'N/A')} | Tier: ${escapeHtml(s.delivery_tier || s.shipping_speed || 'Standard')}</p>
+            <p class="text-slate-400">Customer: ${escapeHtml(s.customer_name || ('User #' + (s.user_id || 'Guest')))} (${escapeHtml(s.customer_phone || 'N/A')}) — ${escapeHtml(s.destination || s.delivery_destination || '')}</p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              ${mediaList.map(rawUrl => {
+                const url = escapeAttrUrl(rawUrl);
+                if (!url) return '';
+                return url.match(/\.(mp4|webm|mov)$/i)
+                  ? `<video src="${url}" controls class="h-24 rounded-lg border border-slate-600"></video>`
+                  : `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="Media" class="h-24 w-24 object-cover rounded-lg border border-slate-600" /></a>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        }).join('')
+        : '<p class="text-slate-400">No custom photo/video requests yet.</p>';
+
+      document.getElementById('tickets-list').innerHTML = tickets.length
+        ? tickets.map(t => `
+          <div class="bg-[#07172C] p-4 rounded-xl border border-slate-700 flex justify-between items-start gap-4">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-[#D4AF37]/20 text-[#D4AF37] text-xs font-bold">${escapeHtml(t.channel)}</span>
+              <span class="font-semibold ml-2">${escapeHtml(t.ticket_code)} — ${escapeHtml(t.department)}</span>
+              <p class="text-slate-300 mt-1">${escapeHtml(t.sender_name || 'Customer')} (${escapeHtml(t.sender_contact)})</p>
+              <p class="text-slate-400 text-xs mt-1">${t.subject ? escapeHtml(t.subject) + ': ' : ''}${escapeHtml(t.message)}</p>
+            </div>
+            <button onclick="deleteRow('support_requests', ${Number(t.id)})" class="text-xs text-rose-400 hover:underline">Dismiss</button>
+          </div>
+        `).join('')
+        : '<p class="text-slate-400">No email or callback requests yet.</p>';
+
+      document.getElementById('users-list').innerHTML = users.length
+        ? `<table class="w-full text-left">
+            <thead><tr class="text-slate-400 border-b border-slate-700"><th class="py-2">Name</th><th>Email</th><th>Phone</th></tr></thead>
+            <tbody>${users.map(u => `<tr class="border-b border-slate-800"><td class="py-2">${escapeHtml(u.full_name)}</td><td>${escapeHtml(u.email)}</td><td>${escapeHtml(u.phone)}</td></tr>`).join('')}</tbody>
+          </table>`
+        : '<p class="text-slate-400">No registered users yet.</p>';
+
+      return true;
+    }
+
+    async function saveOrderTracking(orderId) {
+      const row = document.querySelector(`[data-order-row="${Number(orderId)}"]`);
+      if (!row) return setAdminActionStatus('Order row not found.', true);
+
+      const milestone = row.querySelector('.ord-milestone').value;
+      const paymentStatus = row.querySelector('.ord-payment').value;
+      const location = row.querySelector('.ord-location').value.trim();
+      const exceptionFlag = row.querySelector('.ord-exc-flag').value;
+      const exceptionNote = row.querySelector('.ord-exc-note').value.trim();
+
+      const payload = {
+        status: milestone,
+        milestone,
+        payment_status: paymentStatus,
+        location,
+        exception_flag: exceptionFlag,
+        exception_note: exceptionNote,
+        note: exceptionNote || `Updated to ${milestone}`
+      };
+
+      try {
+        const res = await fetch(`/api/admin/orders/${encodeURIComponent(orderId)}/tracking`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-admin-passkey': adminKey
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          return setAdminActionStatus(data.error || `Order save failed (HTTP ${res.status}).`, true);
+        }
+        setAdminActionStatus(`Saved order #${orderId} (${milestone} / ${paymentStatus}).`);
+        await loadDashboard();
+      } catch (err) {
+        setAdminActionStatus(err.message || 'Network error saving order.', true);
+      }
+    }
+
+    async function saveProductInventory(productId) {
+      const row = document.querySelector(`[data-prod-row="${Number(productId)}"]`);
+      if (!row) return setAdminActionStatus('Product row not found.', true);
+
+      const stock = Number(row.querySelector('.inv-stock').value);
+      const reorderPoint = Number(row.querySelector('.inv-reorder').value);
+
+      try {
+        const res = await fetch(`/api/admin/products/${encodeURIComponent(productId)}/inventory`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-admin-passkey': adminKey
+          },
+          body: JSON.stringify({ stock, reorder_point: reorderPoint })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          return setAdminActionStatus(data.error || `Inventory save failed (HTTP ${res.status}).`, true);
+        }
+        setAdminActionStatus(`Saved product #${productId} (Stock: ${stock}, Reorder Point: ${reorderPoint}).`);
+        await loadDashboard();
+      } catch (err) {
+        setAdminActionStatus(err.message || 'Network error saving inventory.', true);
+      }
+    }
+
+    async function deleteRow(table, id) {
+      const res = await fetch(`/api/admin/${encodeURIComponent(table)}/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-passkey': adminKey }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        return setAdminActionStatus(data.error || `Delete failed (HTTP ${res.status}).`, true);
+      }
+      setAdminActionStatus(`Deleted record #${id} from ${table}.`);
+      await loadDashboard();
+    }
+
+    async function changeAdminPasskey(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-passkey-input');
+      const statusEl = document.getElementById('passkey-status');
+      const newPasskey = input.value.trim();
+
+      const res = await fetch('/api/admin/change-passkey', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-passkey': adminKey },
+        body: JSON.stringify({ newPasskey })
+      });
+      const data = await res.json();
+      statusEl.classList.remove('hidden');
+
+      if (res.ok && (data.ok || data.success)) {
+        adminKey = newPasskey;
+        sessionStorage.setItem('alfaiz_admin_key', adminKey);
+        input.value = '';
+        statusEl.className = 'text-xs mt-3 text-emerald-400 font-semibold';
+        statusEl.textContent = 'Passkey updated! Your current session is now using the new passkey.';
+      } else {
+        statusEl.className = 'text-xs mt-3 text-rose-400 font-semibold';
+        statusEl.textContent = data.error || 'Could not update passkey.';
+      }
+    }
+  </script>
+</body>
+</html>

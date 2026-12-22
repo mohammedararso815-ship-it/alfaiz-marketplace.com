@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALFAIZ — Order Tracking & Kaffaltii</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[#06231d] text-[#f8f5ee] p-4 sm:p-8">
+  <div class="max-w-3xl mx-auto space-y-6">
+
+    <!-- Top Navigation -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="px-4 py-2 rounded-xl border border-[#d4af37]/40 text-xs sm:text-sm font-bold text-[#d4af37] hover:bg-[#d4af37]/10 transition">
+        &larr; Gara Storefront Deebi'i
+      </a>
+      <a href="/admin.html" class="px-4 py-2 rounded-xl border border-[#d4af37]/25 text-xs font-semibold text-[#c9c3b4] hover:border-[#d4af37] hover:text-[#f8f5ee] transition">
+        Admin Dashboard
+      </a>
+    </div>
+
+    <!-- Header & Search -->
+    <div class="rounded-2xl bg-[#0b332a] border border-[#d4af37]/35 p-6 shadow-xl">
+      <h1 class="text-2xl font-extrabold text-[#d4af37] mb-1">Hordoffii Ajaja Meeshaa (Order Tracking)</h1>
+      <p class="text-xs sm:text-sm text-[#c9c3b4] mb-4">
+        Lakkoofsa Order keessan (<span class="text-[#f3d778] font-semibold">ALF-...</span> ykn <span class="text-[#f3d778] font-semibold">SRC-...</span>) galchuun sadarkaa ajajaa, gatii, fi nagahee kaffaltii ilaalaa.
+      </p>
+
+      <form id="trackForm" class="flex flex-col sm:flex-row gap-3">
+        <input
+          id="orderIdInput"
+          type="text"
+          required
+          placeholder="Fakkeenyaaf: ALF-12345"
+          class="flex-1 px-4 py-2.5 rounded-xl bg-[#041713] border border-[#d4af37]/35 text-sm text-[#f8f5ee] focus:outline-none focus:border-[#d4af37]"
+        />
+        <button
+          type="submit"
+          class="px-5 py-2.5 rounded-xl bg-[#d4af37] text-[#06231d] font-extrabold text-sm hover:bg-[#f3d778] transition"
+        >
+          Order Barbaadi
+        </button>
+      </form>
+    </div>
+
+    <!-- Status / Error Message -->
+    <div id="statusMessage" class="hidden rounded-xl p-4 text-sm font-semibold border"></div>
+
+    <!-- Order Details & Tracking Card -->
+    <div id="orderCard" class="hidden rounded-2xl bg-[#0b332a] border border-[#d4af37]/40 p-6 shadow-xl space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4af37]/20 pb-4">
+        <div>
+          <div class="text-xs uppercase tracking-wider text-[#c9c3b4]">Lakkoofsa Order</div>
+          <div id="dOrderId" class="text-lg font-extrabold text-[#f8f5ee]">—</div>
+        </div>
+        <span id="dStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#d4af37]/20 text-[#f3d778] border border-[#d4af37]/40">
+          —
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+        <div class="rounded-xl bg-[#041713] p-3.5 border border-[#d4af37]/20">
+          <div class="text-xs text-[#c9c3b4]">Gatii Waliigalaa</div>
+          <div id="dPrice" class="text-base font-extrabold text-[#d4af37] mt-0.5">—</div>
+        </div>
+        <div class="rounded-xl bg-[#041713] p-3.5 border border-[#d4af37]/20">
+          <div class="text-xs text-[#c9c3b4]">Haala Kaffaltii</div>
+          <div id="dPaymentStatus" class="text-base font-extrabold text-[#f8f5ee] mt-0.5">—</div>
+        </div>
+        <div class="rounded-xl bg-[#041713] p-3.5 border border-[#d4af37]/20">
+          <div class="text-xs text-[#c9c3b4]">Yeroo Geejjibaa (ETA)</div>
+          <div id="dEta" class="text-base font-extrabold text-[#f8f5ee] mt-0.5">—</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl bg-[#041713] p-3.5 border border-[#d4af37]/20">
+          <div class="text-xs text-[#c9c3b4]">Carrier & Tracking Number</div>
+          <div id="dCarrier" class="text-sm font-bold text-[#f8f5ee] mt-0.5">—</div>
+        </div>
+        <div class="rounded-xl bg-[#041713] p-3.5 border border-[#d4af37]/20">
+          <div class="text-xs text-[#c9c3b4]">Magaalaa Geejjibaa (Destination)</div>
+          <div id="dCity" class="text-sm font-bold text-[#f8f5ee] mt-0.5">—</div>
+        </div>
+      </div>
+
+      <!-- Tracking History Timeline -->
+      <div class="rounded-xl bg-[#041713] p-4 border border-[#d4af37]/20 text-sm">
+        <div class="text-xs uppercase tracking-wider text-[#d4af37] font-bold mb-3">Seenaa Sochii Ajajaa (Tracking History)</div>
+        <ol id="dHistory" class="space-y-3 text-xs"></ol>
+      </div>
+    </div>
+
+    <!-- Receipt Card (Shown when payment_status === 'PAID') -->
+    <div id="receiptCard" class="hidden rounded-2xl bg-[#f8f5ee] text-[#06231d] p-6 shadow-2xl border-2 border-[#d4af37]">
+      <div class="flex items-start justify-between border-b border-[#06231d]/15 pb-4 mb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#8a6a08]">Nagahee Kaffaltii (Payment Receipt)</span>
+          <h2 class="text-xl font-extrabold mt-0.5">Kaffaltiin Mirkanaa'eera</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-900 text-[#f8f5ee] text-xs font-bold">PAID</span>
+      </div>
+
+      <div class="space-y-2 text-sm mb-5">
+        <div class="flex justify-between"><span class="text-[#06231d]/70">Order Code:</span><strong id="rOrderId">—</strong></div>
+        <div class="flex justify-between"><span class="text-[#06231d]/70">Gatii Kaffalame:</span><strong id="rAmount">—</strong></div>
+        <div class="flex justify-between"><span class="text-[#06231d]/70">Haala Kaffaltii:</span><strong>PAID</strong></div>
+        <div class="flex justify-between"><span class="text-[#06231d]/70">Guyyaa:</span><strong id="rDate">—</strong></div>
+      </div>
+
+      <button
+        id="printReceiptBtn"
+        type="button"
+        class="px-4 py-2 rounded-xl bg-[#06231d] text-[#f8f5ee] text-xs font-bold hover:bg-[#0b332a] transition"
+      >
+        Nagahee Maxxansi / PDF Ol Kaa'i
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const trackForm = document.getElementById('trackForm');
+    const orderIdInput = document.getElementById('orderIdInput');
+    const statusMessage = document.getElementById('statusMessage');
+    const orderCard = document.getElementById('orderCard');
+    const receiptCard = document.getElementById('receiptCard');
+    const printReceiptBtn = document.getElementById('printReceiptBtn');
+
+    function showAlert(msg, isError = false) {
+      statusMessage.textContent = msg;
+      statusMessage.className = `rounded-xl p-4 text-sm font-semibold border ${
+        isError
+          ? 'bg-red-950/70 border-red-500/50 text-red-200'
+          : 'bg-[#0b332a] border-[#d4af37]/40 text-[#f3d778]'
+      }`;
+      statusMessage.classList.remove('hidden');
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function renderOrder(order) {
+      orderCard.classList.remove('hidden');
+
+      const code = order.order_code || order.order_id || '—';
+      const total = Number(order.total_amount ?? order.quoted_price ?? 0);
+      const currency = order.currency || 'USD';
+      const priceText = `${total.toFixed(2)} ${currency}`;
+
+      document.getElementById('dOrderId').textContent = code;
+      document.getElementById('dStatusBadge').textContent = order.status || 'Pending';
+      document.getElementById('dPrice').textContent = total > 0 ? priceText : 'Hin murtoofne';
+
+      const isPaid = String(order.payment_status || '').toUpperCase() === 'PAID';
+      document.getElementById('dPaymentStatus').textContent = isPaid ? 'PAID' : (order.payment_status || 'PENDING');
+      document.getElementById('dEta').textContent = order.estimated_delivery || (order.eta_days ? `${order.eta_days} guyyaa` : '3-7 Business Days');
+      document.getElementById('dCarrier').textContent = `${order.carrier || 'ALFAIZ Express Logistics'} (${order.tracking_number || 'Pending'})`;
+      document.getElementById('dCity').textContent = order.shipping_city || 'Global Delivery';
+
+      const historyEl = document.getElementById('dHistory');
+      const history = Array.isArray(order.tracking_history) ? order.tracking_history : [];
+      if (history.length > 0) {
+        historyEl.innerHTML = history.slice().reverse().map(step => `
+          <li class="border-l-2 border-[#d4af37]/60 pl-3 py-0.5">
+            <div class="font-bold text-[#f8f5ee]">${escapeHtml(step.status)} <span class="font-normal text-[#c9c3b4]">&mdash; ${escapeHtml(step.location || '')}</span></div>
+            <div class="text-[#c9c3b4]">${escapeHtml(step.note || '')}</div>
+            <div class="text-[11px] text-[#c9c3b4]/60">${step.timestamp ? escapeHtml(new Date(step.timestamp).toLocaleString()) : ''}</div>
+          </li>
+        `).join('');
+      } else {
+        historyEl.innerHTML = '<li class="text-[#c9c3b4]">Seenaan sochii dabalataa hin jiru.</li>';
+      }
+
+      if (isPaid) {
+        receiptCard.classList.remove('hidden');
+        document.getElementById('rOrderId').textContent = code;
+        document.getElementById('rAmount').textContent = priceText;
+        document.getElementById('rDate').textContent = order.created_at ? new Date(order.created_at).toLocaleString() : new Date().toLocaleString();
+      } else {
+        receiptCard.classList.add('hidden');
+      }
+    }
+
+    async function fetchOrder(orderCode) {
+      const cleanCode = String(orderCode || '').trim().toUpperCase();
+      if (!cleanCode) return;
+
+      statusMessage.classList.add('hidden');
+      try {
+        const res = await fetch(`/api/orders/track/${encodeURIComponent(cleanCode)}`);
+        if (!res.ok) {
+          orderCard.classList.add('hidden');
+          receiptCard.classList.add('hidden');
+          showAlert(`Order lakkoofsa "${cleanCode}" jedhamu hin argamne.`, true);
+          return;
+        }
+        const data = await res.json();
+        renderOrder(data.order || data);
+      } catch (err) {
+        showAlert('Serverii wajjin wal-qunnamuun hin danda\'amne.', true);
+      }
+    }
+
+    trackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      fetchOrder(orderIdInput.value);
+    });
+
+    printReceiptBtn.addEventListener('click', () => {
+      window.print();
+    });
+
+    // Auto-load if ?code=... or ?orderId=... is present in URL
+    const params = new URLSearchParams(window.location.search);
+    const urlCode = params.get('code') || params.get('order_code') || params.get('orderId');
+    if (urlCode) {
+      orderIdInput.value = urlCode.trim().toUpperCase();
+      fetchOrder(urlCode);
+      if (params.get('paid') === '1') {
+        showAlert('Galatoomaa! Kaffaltiin keessan milkaa\'inaan xumurameera.');
+      }
+    }
+  </script>
+</body>
+</html>
